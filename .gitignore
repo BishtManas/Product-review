@@ -1,0 +1,16 @@
+venv/
+    app/__pycache__/config.cpython-312.pyc
+app/__pycache__/config.cpython-312.pyc
+app/__pycache__/main.cpython-312.pyc
+app/api/__pycache__/__init__.cpython-312.pyc
+app/api/routes/__pycache__/orders.cpython-312.pyc
+app/api/routes/__pycache__/products.cpython-312.pyc
+app/api/routes/__pycache__/users.cpython-312.pyc
+app/db/__pycache__/base.cpython-312.pyc
+app/db/__pycache__/models.cpython-312.pyc
+app/db/__pycache__/session.cpython-312.pyc
+app/services/__pycache__/__init__.cpython-312.pyc
+app/services/__pycache__/image_match.cpython-312.pyc
+app/services/connectors/__pycache__/amazon_connector.cpython-312.pyc
+app/services/connectors/__pycache__/flipkart_connector.cpython-312.pyc
+app/services/connectors/__pycache__/__init__.cpython-312.pyc

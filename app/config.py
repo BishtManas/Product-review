@@ -1,5 +1,7 @@
 # app/config.py
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
+
+
 
 class Settings(BaseSettings):
     MYSQL_HOST: str
