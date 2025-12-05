@@ -1,0 +1,16 @@
+flask
+flask-cors
+flask-jwt-extended
+mysql-connector-python
+requests
+beautifulsoup4
+selenium
+pillow
+python-dotenv
+bcrypt
+pandas
+numpy
+textblob
+opencv-python
+torch
+torchvision
