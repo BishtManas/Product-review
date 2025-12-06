@@ -1,4 +1,4 @@
-from app.database import db
+from database import Database
 from datetime import datetime, timedelta
 
 class PriceHistory:
@@ -11,7 +11,7 @@ class PriceHistory:
             INSERT INTO price_history (listing_id, price)
             VALUES (%s, %s)
         """
-        history_id = db.execute_query(query, (listing_id, price))
+        history_id = Database.execute_query(query, (listing_id, price))
         return history_id
     
     @staticmethod
@@ -23,7 +23,7 @@ class PriceHistory:
             AND recorded_at >= DATE_SUB(NOW(), INTERVAL %s DAY)
             ORDER BY recorded_at ASC
         """
-        return db.fetch_all(query, (listing_id, days))
+        return Database.fetch_all(query, (listing_id, days))
     
     @staticmethod
     def get_price_trend(listing_id, days=7):
@@ -71,7 +71,7 @@ class PriceHistory:
             WHERE listing_id = %s
             GROUP BY listing_id
         """
-        result = db.fetch_one(query, (listing_id,))
+        result = Database.fetch_one(query, (listing_id,))
         return result
     
     @staticmethod
@@ -107,7 +107,7 @@ class PriceHistory:
             HAVING drop_percentage >= %s
             ORDER BY drop_percentage DESC
         """
-        return db.fetch_all(query, (min_drop_percentage,))
+        return Database.fetch_all(query, (min_drop_percentage,))
     
     @staticmethod
     def get_average_price(listing_id, days=30):
@@ -118,7 +118,7 @@ class PriceHistory:
             WHERE listing_id = %s 
             AND recorded_at >= DATE_SUB(NOW(), INTERVAL %s DAY)
         """
-        result = db.fetch_one(query, (listing_id, days))
+        result = Database.fetch_one(query, (listing_id, days))
         return float(result['avg_price']) if result and result['avg_price'] else None
     
     @staticmethod

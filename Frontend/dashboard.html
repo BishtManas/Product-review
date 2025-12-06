@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Price Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="nav-brand">
+                    <h1>💰 PriceTracker</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                    <a href="#" class="nav-link">My Alerts</a>
+                    <a href="#" class="nav-link">Orders</a>
+                    <div class="nav-user">
+                        <span id="userName">User</span>
+                        <button class="btn-logout" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <div class="container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>Welcome back, <span id="userNameDisplay">User</span>! 👋</h2>
+                <p>Track prices, compare deals, and save money on your favorite products</p>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-card">
+                    <h3>🔍 Search Products</h3>
+                    <div class="search-container">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search for products (e.g., iPhone 15, Nike shoes, Sony TV...)"
+                            class="search-input"
+                        >
+                        <button class="btn btn-primary" id="searchBtn">
+                            Search
+                        </button>
+                    </div>
+                    
+                    <!-- Image Upload Option -->
+                    <div class="upload-section">
+                        <p class="upload-text">Or upload an image to search</p>
+                        <label for="imageUpload" class="upload-label">
+                            <input 
+                                type="file" 
+                                id="imageUpload" 
+                                accept="image/*" 
+                                style="display: none;"
+                            >
+                            <span class="upload-btn">📷 Upload Image</span>
+                        </label>
+                        <div id="imagePreview" class="image-preview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="btn-remove" id="removeImage">×</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loadingIndicator" style="display: none;">
+                <div class="spinner-large"></div>
+                <p>Searching across platforms...</p>
+            </div>
+
+            <!-- Search Results -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h3>Search Results</h3>
+                <div id="searchResults" class="products-grid">
+                    <!-- Results will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">🔔</div>
+                    <div class="stat-info">
+                        <h4 id="alertsCount">0</h4>
+                        <p>Active Alerts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h4 id="ordersCount">0</h4>
+                        <p>Orders Tracked</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h4 id="savingsAmount">₹0</h4>
+                        <p>Total Savings</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Searches -->
+            <div class="recent-section">
+                <h3>📊 Recent Activity</h3>
+                <div class="recent-grid" id="recentActivity">
+                    <p class="empty-state">No recent activity yet. Start searching for products!</p>
+                </div>
+            </div>
+
+            <!-- Popular Categories -->
+            <div class="categories-section">
+                <h3>🏷️ Popular Categories</h3>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="electronics">
+                        <span class="category-icon">📱</span>
+                        <h4>Electronics</h4>
+                    </div>
+                    <div class="category-card" data-category="fashion">
+                        <span class="category-icon">👕</span>
+                        <h4>Fashion</h4>
+                    </div>
+                    <div class="category-card" data-category="home">
+                        <span class="category-icon">🏠</span>
+                        <h4>Home & Living</h4>
+                    </div>
+                    <div class="category-card" data-category="beauty">
+                        <span class="category-icon">💄</span>
+                        <h4>Beauty</h4>
+                    </div>
+                    <div class="category-card" data-category="sports">
+                        <span class="category-icon">⚽</span>
+                        <h4>Sports</h4>
+                    </div>
+                    <div class="category-card" data-category="books">
+                        <span class="category-icon">📚</span>
+                        <h4>Books</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PriceTracker. Save money, shop smarter.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

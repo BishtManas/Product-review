@@ -1,0 +1,126 @@
+/**
+ * API Configuration and Helper Functions
+ */
+
+// API Base URL - Change this to your backend URL
+const API_BASE_URL = 'http://localhost:5000/api';
+
+/**
+ * Make API request
+ */
+async function apiRequest(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    
+    const config = {
+        headers: {
+            'Content-Type': 'application/json',
+            ...options.headers
+        },
+        ...options
+    };
+    
+    // Add auth token if exists
+    const token = localStorage.getItem('access_token');
+    if (token) {
+        config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    
+    try {
+        const response = await fetch(url, config);
+        const data = await response.json();
+        
+        return {
+            success: response.ok,
+            status: response.status,
+            data: data
+        };
+    } catch (error) {
+        console.error('API Request Error:', error);
+        return {
+            success: false,
+            status: 0,
+            data: {
+                success: false,
+                message: 'Network error. Please check your connection.'
+            }
+        };
+    }
+}
+
+/**
+ * Auth API Functions
+ */
+const AuthAPI = {
+    /**
+     * Login user
+     */
+    login: async (email, password) => {
+        return await apiRequest('/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        });
+    },
+    
+    /**
+     * Register user
+     */
+    register: async (email, password, full_name) => {
+        return await apiRequest('/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ email, password, full_name })
+        });
+    },
+    
+    /**
+     * Get user profile
+     */
+    getProfile: async () => {
+        return await apiRequest('/auth/profile', {
+            method: 'GET'
+        });
+    },
+    
+    /**
+     * Update user profile
+     */
+    updateProfile: async (full_name) => {
+        return await apiRequest('/auth/profile', {
+            method: 'PUT',
+            body: JSON.stringify({ full_name })
+        });
+    }
+};
+
+/**
+ * Local Storage Helper Functions
+ */
+const Storage = {
+    setToken: (token) => {
+        localStorage.setItem('access_token', token);
+    },
+    
+    getToken: () => {
+        return localStorage.getItem('access_token');
+    },
+    
+    removeToken: () => {
+        localStorage.removeItem('access_token');
+    },
+    
+    setUser: (user) => {
+        localStorage.setItem('user', JSON.stringify(user));
+    },
+    
+    getUser: () => {
+        const user = localStorage.getItem('user');
+        return user ? JSON.parse(user) : null;
+    },
+    
+    removeUser: () => {
+        localStorage.removeItem('user');
+    },
+    
+    clear: () => {
+        localStorage.clear();
+    }
+};

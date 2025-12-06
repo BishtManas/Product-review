@@ -3,558 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartShopper Hub</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Custom styles for modern look and feel */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f7f9fc;
-        }
-        .tab-button.active {
-            border-bottom: 3px solid #3b82f6; /* Blue-500 */
-            color: #1e40af; /* Blue-800 */
-            font-weight: 600;
-        }
-        .card {
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-        }
-        /* Custom spinner style */
-        .spinner {
-            border-top-color: #3b82f6;
-            -webkit-animation: spin 1s linear infinite;
-            animation: spin 1s linear infinite;
-        }
-        @-webkit-keyframes spin {
-            0% { -webkit-transform: rotate(0deg); }
-            100% { -webkit-transform: rotate(360deg); }
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+    <title>Price Tracker - Login</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="min-h-screen p-4 sm:p-8">
-
-    <div class="max-w-4xl mx-auto bg-white rounded-xl card p-6 sm:p-10">
-        <header class="text-center mb-8">
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900">SmartShopper Hub</h1>
-            <p class="text-lg text-gray-500 mt-2">Your unified tool for smarter online shopping.</p>
-        </header>
-
-        <!-- Tab Navigation -->
-        <div class="flex border-b border-gray-200 mb-8 overflow-x-auto whitespace-nowrap">
-            <button id="tab-compare" class="tab-button active flex-shrink-0 px-4 py-3 text-sm sm:text-base text-gray-600 hover:text-blue-600 transition duration-150" data-target="section-compare">
-                Price Comparison & Fluctuation
-            </button>
-            <button id="tab-image" class="tab-button flex-shrink-0 px-4 py-3 text-sm sm:text-base text-gray-600 hover:text-blue-600 transition duration-150" data-target="section-image">
-                Image & Size Search (Fashion)
-            </button>
-            <button id="tab-reviews" class="tab-button flex-shrink-0 px-4 py-3 text-sm sm:text-base text-gray-600 hover:text-blue-600 transition duration-150" data-target="section-reviews">
-                Fake Review Analyzer
-            </button>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>💰 PriceTracker</h1>
+            </div>
         </div>
+    </nav>
 
-        <!-- Main Content Sections -->
-
-        <!-- 1. Price Comparison & Fluctuation -->
-        <section id="section-compare" class="tab-content">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Compare Lowest Prices & Offers</h2>
-            <div class="space-y-4">
-                <input type="text" id="product-url" placeholder="Paste product URL or enter product name (e.g., iPhone 15 or Blue Jeans)..."
-                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
-                <button onclick="handlePriceComparison()" class="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-150 flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    Compare Prices
-                </button>
-            </div>
-            <div id="compare-results" class="mt-6 p-4 bg-gray-50 rounded-lg min-h-[100px] border border-gray-200">
-                <p class="text-gray-500">Results for price comparison, lowest price, offers, and fluctuation history will appear here.</p>
-            </div>
-        </section>
-
-        <!-- 2. Image & Size Search (Fashion) -->
-        <section id="section-image" class="tab-content hidden">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Fashion Search: Image or Size</h2>
-            <div class="space-y-4">
-                <label class="block text-sm font-medium text-gray-700">Upload Clothing/Shoe Image</label>
-                <input type="file" id="fashion-image" accept="image/*"
-                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
-
-                <label class="block text-sm font-medium text-gray-700 mt-4">Enter Your Size (Optional)</label>
-                <input type="text" id="fashion-size" placeholder="e.g., US 10, UK 8, M, 32W/30L"
-                       class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150">
-
-                <button onclick="handleImageSearch()" class="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-150 flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    Search by Image/Size
-                </button>
-            </div>
-            <div id="image-results" class="mt-6 p-4 bg-gray-50 rounded-lg min-h-[100px] border border-gray-200">
-                <p class="text-gray-500">Matching products with prices and sizes across all apps will be shown here.</p>
-            </div>
-        </section>
-
-        <!-- 3. Fake Review Analyzer -->
-        <section id="section-reviews" class="tab-content hidden">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Fake Review/Comment Analyzer</h2>
-            <div class="space-y-4">
-                <textarea id="reviews-text" rows="5" placeholder="Paste product reviews/comments (e.g., from a product page) for analysis..."
-                          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150"></textarea>
-                <button onclick="handleReviewAnalysis()" class="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition duration-150 flex items-center justify-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.618a8.6 8.6 0 00-8.995-1.928A8.6 8.6 0 005.618 4.382l-.463 3.978-2.613 2.613a8.6 8.6 0 0011.6 11.6l2.613-2.613 3.978-.463a8.6 8.6 0 00-1.928-8.995"></path></svg>
-                    Analyze Comments
-                </button>
-            </div>
-            <div id="review-results" class="mt-6 p-4 bg-gray-50 rounded-lg min-h-[100px] border border-gray-200">
-                <p class="text-gray-500">The authenticity and sentiment analysis of the provided reviews will be displayed here.</p>
-            </div>
-        </section>
-
-        <!-- Global Message Modal (Custom Alert/Notification) -->
-        <div id="message-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center p-4 z-50">
-            <div class="bg-white p-6 rounded-lg shadow-2xl max-w-sm w-full">
-                <h3 class="text-xl font-bold text-gray-800 mb-4" id="modal-title">Notification</h3>
-                <p id="modal-content" class="text-gray-600 mb-6"></p>
-                <button onclick="closeModal()" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-                    OK
-                </button>
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Login Form -->
+        <div class="auth-container" id="loginContainer">
+            <div class="auth-card">
+                <h2>Welcome Back!</h2>
+                <p class="subtitle">Sign in to track the best deals</p>
+                
+                <!-- Alert Message -->
+                <div class="alert" id="loginAlert" style="display: none;"></div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="loginBtn">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="showRegister">Sign up</a></p>
+                </div>
             </div>
         </div>
 
+        <!-- Registration Form -->
+        <div class="auth-container" id="registerContainer" style="display: none;">
+            <div class="auth-card">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join us to start saving money</p>
+                
+                <!-- Alert Message -->
+                <div class="alert" id="registerAlert" style="display: none;"></div>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="registerName" 
+                            name="full_name" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="registerEmail" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            name="password" 
+                            placeholder="Create a password (min 6 characters)"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="registerConfirmPassword" 
+                            name="confirm_password" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="registerBtn">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- JavaScript Logic -->
-    <script type="module">
-        // Helper to show custom messages (replacing alert())
-        const messageModal = document.getElementById('message-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalContent = document.getElementById('modal-content');
-
-        function showMessage(title, content) {
-            modalTitle.textContent = title;
-            modalContent.textContent = content;
-            messageModal.classList.remove('hidden');
-        }
-
-        function closeModal() {
-            messageModal.classList.add('hidden');
-        }
-
-        // --- Tab Switching Logic ---
-        document.querySelectorAll('.tab-button').forEach(button => {
-            button.addEventListener('click', (e) => {
-                // Remove active class from all buttons and hide all content
-                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
-
-                // Add active class to the clicked button
-                e.currentTarget.classList.add('active');
-
-                // Show the corresponding content section
-                const targetId = e.currentTarget.getAttribute('data-target');
-                document.getElementById(targetId).classList.remove('hidden');
-            });
-        });
-
-        // --- Firebase/Auth Setup (Mandatory for real-world apps) ---
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Initialize Global Variables
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-
-        let db, auth, userId;
-
-        /**
-         * Initializes Firebase and handles authentication.
-         * We wrap this in a function to ensure it runs asynchronously and non-blocking.
-         */
-        async function initializeFirebase() {
-            if (firebaseConfig) {
-                try {
-                    // Initialize Firebase App
-                    const app = initializeApp(firebaseConfig);
-                    db = getFirestore(app);
-                    auth = getAuth(app);
-                    setLogLevel('debug'); // Enable Firestore logging
-                    console.log("Firebase initialized.");
-
-                    // Handle Authentication
-                    if (initialAuthToken) {
-                        const userCredential = await signInWithCustomToken(auth, initialAuthToken);
-                        userId = userCredential.user.uid;
-                        console.log("Authenticated with custom token. User ID:", userId);
-                    } else {
-                        const userCredential = await signInAnonymously(auth);
-                        userId = userCredential.user.uid;
-                        console.log("Signed in anonymously. User ID:", userId);
-                    }
-                } catch (error) {
-                    console.error("Firebase Initialization or Authentication failed:", error);
-                    // Show message but don't stop the rest of the application
-                    showMessage("Database Warning", "Authentication failed. Features requiring data persistence will be disabled.");
-                }
-            } else {
-                console.warn("Firebase config not available. Running in local simulation mode only.");
-            }
-        }
-
-        // Call initialization function
-        initializeFirebase();
-
-        // --- API Interaction Functions (Ready for real backend integration) ---
-        
-        // ***************************************************************
-        // FLAG TO SWITCH BETWEEN MOCK DATA AND REAL API ENDPOINT
-        // Set this to 'false' when you are ready to connect a real scraper.
-        const USE_MOCK_DATA = true; 
-        // ***************************************************************
-
-        const REAL_API_ENDPOINT = "https://your-custom-web-scraper-api.com/v1/"; 
-        const API_KEY = ""; // Replace with your actual backend key
-
-        /**
-         * Helper to generate a price with slight random fluctuation.
-         * @param {number} basePrice - The base price.
-         * @param {number} maxDelta - Maximum fluctuation amount (e.g., 500 for a phone).
-         */
-        function getRandomPrice(basePrice, maxDelta) {
-            const delta = Math.random() * maxDelta;
-            // Introduce a mix of prices slightly below and above the base
-            return Math.floor(basePrice + (Math.random() > 0.5 ? delta : -delta));
-        }
-
-        /**
-         * Fetches data from a backend server (simulated or real).
-         * @param {string} endpoint - The API endpoint path (e.g., 'compare-prices').
-         * @param {object} data - The payload to send.
-         */
-        async function callSmartShopperAPI(endpoint, data) {
-            
-            // --- MOCK DATA SIMULATION ---
-            if (USE_MOCK_DATA) {
-                await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate network delay
-                
-                let mockResponse = {};
-                const query = data.query ? data.query.toLowerCase() : '';
-
-                if (endpoint === 'compare-prices') {
-                    
-                    // --- Specific Product Definitions with distinct pricing & IMAGE URLs ---
-                    const electronicsProducts = [
-                        { name: "iPhone 15 Pro Max (256GB)", keywords: ['iphone', '15 pro max', 'apple phone'], basePrice: 135000, maxDelta: 4500, imageUrl: "https://placehold.co/150x150/000/fff?text=iPhone+15" },
-                        { name: "Samsung Galaxy S24 Ultra", keywords: ['samsung', 's24 ultra', 'galaxy phone'], basePrice: 120000, maxDelta: 3500, imageUrl: "https://placehold.co/150x150/1e40af/fff?text=S24+Ultra" },
-                        { name: "MacBook Air M3 (13-inch)", keywords: ['macbook', 'm3', 'apple laptop'], basePrice: 105000, maxDelta: 2800, imageUrl: "https://placehold.co/150x150/cbd5e1/000?text=MacBook+M3" },
-                        { name: "HP Spectre x360 Convertible", keywords: ['hp spectre', 'laptop', 'hp envy'], basePrice: 110000, maxDelta: 3000, imageUrl: "https://placehold.co/150x150/57534e/fff?text=HP+Spectre" },
-                        { name: "Google Pixel 8 Pro", keywords: ['pixel 8', 'google phone'], basePrice: 90000, maxDelta: 2000, imageUrl: "https://placehold.co/150x150/a16207/fff?text=Pixel+8+Pro" },
-                        { name: "Acer Aspire 7 (i5/RTX 3050)", keywords: ['acer aspire 7', 'acer laptop', 'aspire 7', 'a715'], basePrice: 65000, maxDelta: 2000, imageUrl: "https://placehold.co/150x150/065f46/fff?text=Acer+Aspire+7" },
-                    ];
-                    
-                    const fashionProducts = [
-                        { name: "Levi's 501 Blue Jeans", keywords: ['jeans', 'levis', 'denim'], basePrice: 2800, maxDelta: 400, imageUrl: "https://placehold.co/150x150/3b82f6/fff?text=Blue+Jeans" },
-                        { name: "Adidas Ultraboost Running Shoes", keywords: ['shoes', 'sneakers', 'adidas', 'running shoe'], basePrice: 12500, maxDelta: 1000, imageUrl: "https://placehold.co/150x150/9333ea/fff?text=Ultra+Boost" },
-                        { name: "Zara Linen Summer Dress", keywords: ['dress', 'linen', 'zara', 'maxi', 'summer dress'], basePrice: 4200, maxDelta: 500, imageUrl: "https://placehold.co/150x150/d946ef/fff?text=Linen+Dress" },
-                        { name: "Nike Air Force 1 Sneakers", keywords: ['nike', 'air force 1', 'white shoes'], basePrice: 8500, maxDelta: 700, imageUrl: "https://placehold.co/150x150/e5e5e5/000?text=Air+Force+1" },
-                        { name: "Wrangler Denim Jacket", keywords: ['denim jacket', 'jacket', 'wrangler', 'outerwear'], basePrice: 5500, maxDelta: 800, imageUrl: "https://placehold.co/150x150/f97316/fff?text=Denim+Jacket" },
-                        { name: "Puma Sports T-Shirt (Dry-Fit)", keywords: ['sports t-shirt', 'puma tee', 'dry fit', 'activewear'], basePrice: 1800, maxDelta: 250, imageUrl: "https://placehold.co/150x150/10b981/fff?text=Sports+Tee" },
-                        { name: "Libas Women's Kurta Set", keywords: ['kurta set', 'ethnic wear', 'libas', 'kurti'], basePrice: 3500, maxDelta: 500, imageUrl: "https://placehold.co/150x150/9d174d/fff?text=Kurta+Set" },
-                        { name: "Bata Formal Leather Shoes", keywords: ['formal shoes', 'bata leather', 'office shoes', 'loafer'], basePrice: 3200, maxDelta: 400, imageUrl: "https://placehold.co/150x150/44403c/fff?text=Formal+Shoe" },
-                        { name: "H&M Puffer Jacket", keywords: ['puffer jacket', 'winter coat', 'hm jacket', 'winter wear'], basePrice: 7500, maxDelta: 1000, imageUrl: "https://placehold.co/150x150/0369a1/fff?text=Puffer+Jacket" },
-                        { name: "Raymond Formal Shirt", keywords: ['formal shirt', 'raymond', 'men shirt'], basePrice: 1950, maxDelta: 300, imageUrl: "https://placehold.co/150x150/65a30d/fff?text=Formal+Shirt" },
-                        { name: "Fabindia Cotton Saree", keywords: ['saree', 'fabindia', 'ethnic dress', 'silk saree'], basePrice: 8000, maxDelta: 1500, imageUrl: "https://placehold.co/150x150/e11d48/fff?text=Cotton+Saree" },
-                        // New items added based on user request
-                        { name: "Designer High Heels", keywords: ['high heels', 'stiletto', 'footwear'], basePrice: 4800, maxDelta: 700, imageUrl: "https://placehold.co/150x150/d40000/fff?text=High+Heels" },
-                        { name: "Floral Mini Frock", keywords: ['mini frock', 'short dress', 'party dress'], basePrice: 2200, maxDelta: 350, imageUrl: "https://placehold.co/150x150/8a2be2/fff?text=Mini+Frock" },
-                    ];
-                    // --- END EXPANDED FASHION PRODUCTS ---
-
-                    let selectedProduct = null;
-                    let isElectronic = false;
-
-                    // 1. Try to find a specific electronic product match
-                    for (const p of electronicsProducts) {
-                        if (p.keywords.some(k => query.includes(k))) {
-                            selectedProduct = p;
-                            isElectronic = true;
-                            break;
-                        }
-                    }
-                    
-                    // 2. Try to find a specific fashion product match if not electronic
-                    if (!selectedProduct) {
-                        for (const p of fashionProducts) {
-                            if (p.keywords.some(k => query.includes(k))) {
-                                selectedProduct = p;
-                                break;
-                            }
-                        }
-                    }
-                    
-                    // 3. If no specific product match, create a generic one based on the query. (NEW LOGIC)
-                    if (!selectedProduct) {
-                        const isGenericElectronic = query.includes('phone') || query.includes('laptop') || query.includes('tablet') || query.includes('monitor');
-                        const genericBasePrice = isGenericElectronic ? 50000 : 2500;
-                        const genericMaxDelta = isGenericElectronic ? 10000 : 500;
-                        const genericImageColor = isGenericElectronic ? '0d9488' : '374151'; // Teal for electronics, dark grey for fashion
-                        
-                        // Sanitize query for image URL text (first 15 chars, replace spaces with +)
-                        const imageText = query.length > 0 ? query.substring(0, 15).replace(/\s/g, '+') : 'Product+Image';
-
-                        selectedProduct = {
-                            name: query.length > 0 ? query : 'Generic Product Search',
-                            keywords: [],
-                            basePrice: genericBasePrice,
-                            maxDelta: genericMaxDelta,
-                            imageUrl: `https://placehold.co/150x150/${genericImageColor}/fff?text=${encodeURIComponent(imageText)}`
-                        };
-                        isElectronic = isGenericElectronic;
-                    }
-
-                    // Assign product details
-                    const productName = selectedProduct.name;
-                    const basePrice = selectedProduct.basePrice;
-                    const maxDelta = selectedProduct.maxDelta;
-                    const productImageUrl = selectedProduct.imageUrl || "https://placehold.co/150x150/94a3b8/fff?text=Product+Image";
-                    
-                    // Determine which mock price list to use
-                    let prices;
-                    let historyMessage;
-
-                    if (isElectronic) {
-                        // MOCK DATA: ELECTRONICS (Apps: Amazon, Flipkart, Reliance Digital)
-                        prices = [
-                            { app: "Amazon.in", price: getRandomPrice(basePrice, maxDelta), offer: "10% bank discount" },
-                            { app: "Flipkart", price: getRandomPrice(basePrice, maxDelta * 1.5), offer: "Exchange bonus + Free delivery" },
-                            { app: "Reliance Digital", price: getRandomPrice(basePrice, maxDelta / 2), offer: "In-store pickup available" }
-                        ].sort((a, b) => a.price - b.price); // Sort by price to find lowest
-                        
-                        historyMessage = "Price has been stable for 3 weeks. Currently the lowest on " + prices[0].app + ".";
-                        
-                    } else {
-                        // MOCK DATA: FASHION/GENERAL (Apps: Myntra, Ajio, Amazon Fashion, Flipkart Fashion)
-                        prices = [
-                            { app: "Myntra", price: getRandomPrice(basePrice, maxDelta), offer: "Buy 1 Get 1 Free" },
-                            { app: "Ajio", price: getRandomPrice(basePrice, maxDelta * 1.2), offer: "First time user 15% off" },
-                            { app: "Amazon Fashion", price: getRandomPrice(basePrice, maxDelta / 2), offer: "Prime member discount" },
-                            { app: "Flipkart Fashion", price: getRandomPrice(basePrice, maxDelta * 0.9), offer: "Seasonal clearance sale" }
-                        ].sort((a, b) => a.price - b.price); // Sort by price to find lowest
-                        
-                        historyMessage = "Price fluctuated heavily due to seasonal sale. Recommend buying now.";
-                    }
-
-                    mockResponse = {
-                        productName: productName,
-                        imageUrl: productImageUrl,
-                        lowestPrice: { app: prices[0].app, price: prices[0].price, currency: "INR" },
-                        prices: prices,
-                        history: historyMessage
-                    };
-
-
-                } else if (endpoint === 'image-search') {
-                    mockResponse = {
-                        detectedItem: "Men's Sneakers (Size " + (data.size || 'N/A') + ")",
-                        matches: [
-                            { app: "Myntra", price: 1200.00, sizeAvailability: ["US 9", "US 10", "US 11"], link: "#" },
-                            { app: "Ajio", price: 1050.50, sizeAvailability: ["US 8", "US 10"], link: "#" },
-                            { app: "Flipkart Fashion", price: 1399.00, sizeAvailability: ["US 7", "US 9"], link: "#" },
-                        ]
-                    };
-                } else if (endpoint === 'analyze-reviews') {
-                    const reviewCount = data.reviews.split('\n').filter(r => r.trim()).length;
-                    const fakePercentage = reviewCount > 0 ? Math.floor(Math.random() * (40 - 15 + 1)) + 15 : 0;
-                    mockResponse = {
-                        totalReviews: reviewCount,
-                        authenticityScore: 100 - fakePercentage,
-                        fakeReviewPercentage: fakePercentage,
-                        sentiment: reviewCount > 0 ? "Overall positive, but watch out for similar phrasing in the low-rated ones." : "No reviews provided for analysis."
-                    };
-                }
-                if (Object.keys(mockResponse).length === 0) throw new Error("Mock endpoint not found.");
-                return mockResponse;
-            } 
-            // --- END MOCK DATA SIMULATION ---
-            
-            // --- REAL API CALL (Requires a dedicated backend server) ---
-            else {
-                const url = REAL_API_ENDPOINT + endpoint;
-                
-                // Note: The actual fetch request to a real backend needs to be uncommented
-                // and the backend must be running for this to work.
-                
-                /*
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 
-                        'Content-Type': 'application/json',
-                        'X-API-Key': API_KEY 
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                if (!response.ok) {
-                    const errorBody = await response.json();
-                    throw new Error(errorBody.message || `API call failed with status: ${response.status}`);
-                }
-
-                return response.json();
-                */
-
-                // Since we don't have a backend, we throw an error when USE_MOCK_DATA is false
-                throw new Error("REAL API MODE ENABLED: Cannot connect. Please start your external web scraping server at " + REAL_API_ENDPOINT);
-            }
-        }
-
-        // --- Feature Handlers ---
-
-        window.handlePriceComparison = async function() {
-            const input = document.getElementById('product-url').value.trim();
-            const resultsDiv = document.getElementById('compare-results');
-            if (!input) {
-                showMessage("Input Required", "Please enter a product URL or name to start the comparison.");
-                return;
-            }
-
-            resultsDiv.innerHTML = '<div class="flex items-center justify-center space-x-2 text-blue-600"><div class="spinner border-4 border-t-4 border-gray-200 h-6 w-6 rounded-full"></div><span>Searching and Comparing...</span></div>';
-
-            try {
-                const data = await callSmartShopperAPI('compare-prices', { query: input });
-
-                let html = `
-                    <div class="flex flex-col sm:flex-row gap-6 mb-6 items-start">
-                        <!-- Product Image Column -->
-                        <div class="w-full sm:w-1/3 flex-shrink-0">
-                            <h3 class="text-xl font-bold text-gray-800 mb-2">${data.productName}</h3>
-                            <div class="bg-gray-200 rounded-lg p-2 flex items-center justify-center shadow-inner">
-                                <img src="${data.imageUrl}" alt="Image of ${data.productName}" 
-                                     class="w-full h-auto max-h-40 object-contain rounded-md"
-                                     onerror="this.onerror=null; this.src='https://placehold.co/150x150/94a3b8/fff?text=Image+Not+Found'">
-                            </div>
-                            <p class="text-xs text-gray-500 mt-2 text-center">In a real app, this would be the actual product image.</p>
-                        </div>
-
-                        <!-- Lowest Price & History Column -->
-                        <div class="w-full sm:w-2/3">
-                            <div class="bg-blue-100 border-l-4 border-blue-500 p-4 rounded-lg mb-4">
-                                <p class="font-bold text-lg text-blue-800">🎉 LOWEST PRICE FOUND: ${data.lowestPrice.currency} ${data.lowestPrice.price.toFixed(2)} on ${data.lowestPrice.app}</p>
-                                <p class="text-sm text-blue-700 mt-1">${data.history}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-                // Detailed Prices List
-                html += `<p class="font-semibold text-gray-700 mb-2">Price Breakdown Across Apps:</p>`;
-                data.prices.forEach(p => {
-                    html += `
-                        <div class="flex justify-between items-center py-2 border-b">
-                            <span class="font-medium text-gray-900">${p.app}</span>
-                            <div class="text-right">
-                                <span class="text-lg font-bold ${p.app === data.lowestPrice.app ? 'text-green-600' : 'text-gray-900'}">₹${p.price.toFixed(2)}</span>
-                                <p class="text-xs text-gray-500">${p.offer}</p>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                resultsDiv.innerHTML = html;
-
-            } catch (error) {
-                resultsDiv.innerHTML = `<p class="text-red-500 font-medium">Error: ${error.message}. Please try again.</p>`;
-            }
-        }
-
-        window.handleImageSearch = async function() {
-            const imageFile = document.getElementById('fashion-image').files[0];
-            const sizeInput = document.getElementById('fashion-size').value.trim();
-            const resultsDiv = document.getElementById('image-results');
-
-            if (!imageFile && !sizeInput) {
-                showMessage("Input Required", "Please upload an image or enter your size to search for fashion items.");
-                return;
-            }
-
-            resultsDiv.innerHTML = '<div class="flex items-center justify-center space-x-2 text-blue-600"><div class="spinner border-4 border-t-4 border-gray-200 h-6 w-6 rounded-full"></div><span>Analyzing image and searching products...</span></div>';
-
-            try {
-                // In a real app, you would convert the file to base64 and send it, but here we just pass placeholders.
-                const data = await callSmartShopperAPI('image-search', {
-                    size: sizeInput,
-                    imageName: imageFile ? imageFile.name : 'N/A'
-                });
-
-                let html = `<h3 class="text-xl font-bold text-gray-800 mb-4">Results for: ${data.detectedItem}</h3>`;
-
-                if (data.matches.length === 0) {
-                    html += `<p class="text-gray-600">No matching products found across major apps.</p>`;
-                } else {
-                    html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
-                    data.matches.forEach(m => {
-                        html += `
-                            <div class="bg-white border rounded-lg p-4 shadow-sm">
-                                <p class="text-lg font-bold text-indigo-700">${m.app}</p>
-                                <p class="text-2xl font-extrabold text-green-600">₹${m.price.toFixed(2)}</p>
-                                <p class="text-sm text-gray-600 mt-1">Sizes Available: ${m.sizeAvailability.join(', ')}</p>
-                                <a href="${m.link}" target="_blank" class="text-blue-500 hover:text-blue-700 text-sm mt-2 inline-block font-medium">View Product</a>
-                            </div>
-                        `;
-                    });
-                    html += `</div>`;
-                }
-
-                resultsDiv.innerHTML = html;
-
-            } catch (error) {
-                resultsDiv.innerHTML = `<p class="text-red-500 font-medium">Error: ${error.message}. Please check your image file or try a simpler search.</p>`;
-            }
-        }
-
-        window.handleReviewAnalysis = async function() {
-            const reviewsText = document.getElementById('reviews-text').value.trim();
-            const resultsDiv = document.getElementById('review-results');
-
-            if (!reviewsText) {
-                showMessage("Input Required", "Please paste some reviews or comments for analysis.");
-                return;
-            }
-
-            resultsDiv.innerHTML = '<div class="flex items-center justify-center space-x-2 text-blue-600"><div class="spinner border-4 border-t-4 border-gray-200 h-6 w-6 rounded-full"></div><span>Analyzing review patterns...</span></div>';
-
-            try {
-                const data = await callSmartShopperAPI('analyze-reviews', { reviews: reviewsText });
-
-                let html = `<h3 class="text-xl font-bold text-gray-800 mb-4">Analysis Summary (${data.totalReviews} Reviews)</h3>`;
-
-                // Authenticity Score Card
-                const scoreColor = data.authenticityScore > 85 ? 'bg-green-100 border-green-500 text-green-800' :
-                                   data.authenticityScore > 60 ? 'bg-yellow-100 border-yellow-500 text-yellow-800' :
-                                   'bg-red-100 border-red-500 text-red-800';
-
-                html += `
-                    <div class="${scoreColor} border-l-4 p-4 mb-4 rounded-lg">
-                        <p class="font-bold text-lg">Authenticity Score: ${data.authenticityScore}%</p>
-                        <p class="text-sm">Estimated Fake/Suspicious Reviews: ${data.fakeReviewPercentage}%</p>
-                    </div>
-                `;
-
-                // Sentiment/Insight
-                html += `<p class="font-semibold text-gray-700 mb-2">Key Insights:</p>`;
-                html += `<p class="text-gray-700">${data.sentiment}</p>`;
-
-
-                resultsDiv.innerHTML = html;
-
-            } catch (error) {
-                resultsDiv.innerHTML = `<p class="text-red-500 font-medium">Error: ${error.message}. Analysis requires valid text input.</p>`;
-            }
-        }
-    </script>
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
 </body>
 </html>

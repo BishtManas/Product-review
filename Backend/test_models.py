@@ -2,8 +2,8 @@
 Test script for database models
 Run this after setting up the database
 """
-from app.database import db
-from app.models import User, Product, ProductListing, PriceHistory, Order, PriceAlert
+from src.database import db
+from src.models import User, Product, ProductListing, PriceHistory, Order, PriceAlert
 
 def test_database_connection():
     """Test database connection"""
@@ -81,12 +81,9 @@ def test_product_model():
     
     return product_id, listing_ids
 
-def test_price_history():
+def test_price_history(listing_ids):
     """Test PriceHistory model"""
     print("\n🔍 Testing Price History Model...")
-    
-    # Record some price points
-    product_id, listing_ids = test_product_model()
     
     for listing_id in listing_ids:
         PriceHistory.record_price(listing_id, 99999)
@@ -144,7 +141,7 @@ def run_all_tests():
     test_create_tables()
     user_id = test_user_model()
     product_id, listing_ids = test_product_model()
-    listing_id = test_price_history()
+    test_price_history(listing_ids)
     order_id = test_order_model(user_id, listing_ids[0])
     alert_id = test_price_alert(user_id, listing_ids[0])
     

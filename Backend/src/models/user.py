@@ -1,11 +1,14 @@
 import bcrypt
-from app.database import db
+from database import Database
 
 class User:
     """User model for authentication and user management"""
     
     @staticmethod
     def create(email, password, full_name):
+        print("manas")
+        db = Database()     # object banaya
+        db.connect()
         """Create a new user"""
         # Hash the password
         password_hash = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
@@ -14,11 +17,16 @@ class User:
             INSERT INTO users (email, password_hash, full_name)
             VALUES (%s, %s, %s)
         """
+        print("this is ok")
         user_id = db.execute_query(query, (email, password_hash, full_name))
+        print("goobfgb")
         return user_id
     
     @staticmethod
     def find_by_email(email):
+        db = Database()     # object banaya
+        db.connect()
+        
         """Find user by email"""
         query = "SELECT * FROM users WHERE email = %s"
         return db.fetch_one(query, (email,))
@@ -26,6 +34,8 @@ class User:
     @staticmethod
     def find_by_id(user_id):
         """Find user by ID"""
+        db = Database()     # object banaya
+        db.connect()
         query = "SELECT id, email, full_name, created_at FROM users WHERE id = %s"
         return db.fetch_one(query, (user_id,))
     
@@ -55,7 +65,7 @@ class User:
             SET full_name = %s
             WHERE id = %s
         """
-        db.execute_query(query, (full_name, user_id))
+        Database.execute_query(query, (full_name, user_id))
         return User.find_by_id(user_id)
     
     @staticmethod
@@ -66,7 +76,7 @@ class User:
             return False
         
         # Get full user data with password
-        full_user = db.fetch_one("SELECT * FROM users WHERE id = %s", (user_id,))
+        full_user = Database.fetch_one("SELECT * FROM users WHERE id = %s", (user_id,))
         
         # Verify old password
         if not bcrypt.checkpw(old_password.encode('utf-8'), full_user['password_hash'].encode('utf-8')):
@@ -80,12 +90,12 @@ class User:
             SET password_hash = %s
             WHERE id = %s
         """
-        db.execute_query(query, (new_password_hash, user_id))
+        Database.execute_query(query, (new_password_hash, user_id))
         return True
     
     @staticmethod
     def delete_user(user_id):
         """Delete user account"""
         query = "DELETE FROM users WHERE id = %s"
-        db.execute_query(query, (user_id,))
+        Database.execute_query(query, (user_id,))
         return True

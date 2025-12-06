@@ -1,4 +1,4 @@
-from app.database import db
+from database import Database
 from datetime import datetime
 
 class Product:
@@ -11,14 +11,14 @@ class Product:
             INSERT INTO products (product_name, category, brand, image_url, description)
             VALUES (%s, %s, %s, %s, %s)
         """
-        product_id = db.execute_query(query, (product_name, category, brand, image_url, description))
+        product_id = Database.execute_query(query, (product_name, category, brand, image_url, description))
         return product_id
     
     @staticmethod
     def find_by_id(product_id):
         """Find product by ID"""
         query = "SELECT * FROM products WHERE id = %s"
-        return db.fetch_one(query, (product_id,))
+        return Database.fetch_one(query, (product_id,))
     
     @staticmethod
     def search_by_name(search_term):
@@ -28,7 +28,7 @@ class Product:
             WHERE product_name LIKE %s 
             ORDER BY created_at DESC
         """
-        return db.fetch_all(query, (f"%{search_term}%",))
+        return Database.fetch_all(query, (f"%{search_term}%",))
     
     @staticmethod
     def get_all_products(limit=100, offset=0):
@@ -38,7 +38,7 @@ class Product:
             ORDER BY created_at DESC 
             LIMIT %s OFFSET %s
         """
-        return db.fetch_all(query, (limit, offset))
+        return Database.fetch_all(query, (limit, offset))
     
     @staticmethod
     def update_product(product_id, **kwargs):
@@ -57,21 +57,21 @@ class Product:
         
         values.append(product_id)
         query = f"UPDATE products SET {', '.join(update_fields)} WHERE id = %s"
-        db.execute_query(query, tuple(values))
+        Database.execute_query(query, tuple(values))
         return Product.find_by_id(product_id)
     
     @staticmethod
     def delete_product(product_id):
         """Delete a product"""
         query = "DELETE FROM products WHERE id = %s"
-        db.execute_query(query, (product_id,))
+        Database.execute_query(query, (product_id,))
         return True
     
     @staticmethod
     def get_products_by_category(category):
         """Get products by category"""
         query = "SELECT * FROM products WHERE category = %s ORDER BY created_at DESC"
-        return db.fetch_all(query, (category,))
+        return Database.fetch_all(query, (category,))
 
 
 class ProductListing:
@@ -98,7 +98,7 @@ class ProductListing:
             kwargs.get('rating'),
             kwargs.get('review_count', 0)
         )
-        listing_id = db.execute_query(query, params)
+        listing_id = Database.execute_query(query, params)
         return listing_id
     
     @staticmethod
@@ -110,7 +110,7 @@ class ProductListing:
             JOIN products p ON pl.product_id = p.id
             WHERE pl.id = %s
         """
-        return db.fetch_one(query, (listing_id,))
+        return Database.fetch_one(query, (listing_id,))
     
     @staticmethod
     def get_listings_by_product(product_id):
@@ -120,7 +120,7 @@ class ProductListing:
             WHERE product_id = %s 
             ORDER BY current_price ASC
         """
-        return db.fetch_all(query, (product_id,))
+        return Database.fetch_all(query, (product_id,))
     
     @staticmethod
     def get_lowest_price_listing(product_id):
@@ -131,7 +131,7 @@ class ProductListing:
             ORDER BY current_price ASC 
             LIMIT 1
         """
-        return db.fetch_one(query, (product_id,))
+        return Database.fetch_one(query, (product_id,))
     
     @staticmethod
     def update_price(listing_id, new_price, in_stock=True):
@@ -141,7 +141,7 @@ class ProductListing:
             SET current_price = %s, in_stock = %s, last_updated = NOW()
             WHERE id = %s
         """
-        db.execute_query(query, (new_price, in_stock, listing_id))
+        Database.execute_query(query, (new_price, in_stock, listing_id))
         return ProductListing.find_by_id(listing_id)
     
     @staticmethod
@@ -163,7 +163,7 @@ class ProductListing:
         update_fields.append("last_updated = NOW()")
         values.append(listing_id)
         query = f"UPDATE product_listings SET {', '.join(update_fields)} WHERE id = %s"
-        db.execute_query(query, tuple(values))
+        Database.execute_query(query, tuple(values))
         return ProductListing.find_by_id(listing_id)
     
     @staticmethod
@@ -175,7 +175,7 @@ class ProductListing:
             ORDER BY last_updated ASC
             LIMIT 100
         """
-        return db.fetch_all(query)
+        return Database.fetch_all(query)
     
     @staticmethod
     def search_listings(search_term, platform=None, min_price=None, max_price=None):
@@ -202,7 +202,7 @@ class ProductListing:
         
         query += " ORDER BY pl.current_price ASC"
         
-        return db.fetch_all(query, tuple(params))
+        return Database.fetch_all(query, tuple(params))
     
     @staticmethod
     def get_platform_comparison(product_id):
@@ -218,4 +218,4 @@ class ProductListing:
             WHERE product_id = %s AND in_stock = TRUE
             GROUP BY platform
         """
-        return db.fetch_all(query, (product_id,))
+        return Database.fetch_all(query, (product_id,))

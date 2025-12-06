@@ -1,6 +1,6 @@
 import mysql.connector
 from mysql.connector import Error
-from app.config import Config
+from config import Config
 
 class Database:
     def __init__(self):
@@ -199,4 +199,4 @@ class Database:
                 print(f"❌ Error creating table: {e}")
 
 # Global database instance
-db = Database()
+# db = Database()
