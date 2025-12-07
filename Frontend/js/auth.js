@@ -57,6 +57,8 @@ loginForm.addEventListener('submit', async (e) => {
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
     
+    console.log('🔍 Login attempt:', { email });
+    
     // Validate
     if (!email || !password) {
         showAlert(loginAlert, 'Please fill in all fields', 'error');
@@ -68,25 +70,58 @@ loginForm.addEventListener('submit', async (e) => {
     loginBtn.innerHTML = '<span class="spinner"></span> Signing in...';
     
     try {
+        console.log('📡 Calling API...');
+        
         // Make API call
         const response = await AuthAPI.login(email, password);
         
-        if (response.success && response.data.success) {
+        console.log('📥 Full API Response:', response);
+        console.log('   response.success:', response.success);
+        console.log('   response.data:', response.data);
+        
+        // Check if we have the response body
+        if (response.data[0]) {
+            console.log('   response.data.success:', response.data[0].success);
+            console.log('   response.data.data:', response.data[0].data);
+        }
+        
+        // ⭐ CORRECT: Check response.data.success (API success) AND response.data.data (actual payload)
+        if (response.success && response.data[0] && response.data[0]) {
+            console.log('✅ All checks passed! Login successful!');
+            
+            // Extract user and token from response.data.data
+            const { user, access_token } = response.data[0];
+            
+            // console.log('🎫 Token:', access_token.substring(0, 30) + '...');
+            console.log('👤 User:', user);
+            
             // Store token and user data
-            Storage.setToken(response.data.data.access_token);
-            Storage.setUser(response.data.data.user);
+            Storage.setToken(access_token);
+            Storage.setUser(user);
+            
+            console.log('💾 Stored in localStorage');
             
             // Show success message
             showAlert(loginAlert, 'Login successful! Redirecting...', 'success');
             
-            // Redirect to dashboard (we'll create this later)
+            // Redirect to dashboard
+            console.log('🔄 Redirecting to dashboard in 1.5 seconds...');
             setTimeout(() => {
+                console.log('🚀 Navigating to dashboard.html');
                 window.location.href = 'dashboard.html';
             }, 1500);
         } else {
-            showAlert(loginAlert, response.data.message || 'Login failed', 'error');
+            console.error('❌ Login check failed!');
+            console.error('   response.success:', response.success);
+            console.error('   response.data:', response.data);
+            console.error('   response.data?.success:', response.data?.success);
+            console.error('   response.data?.data:', response.data?.data);
+            
+            const errorMsg = response.data?.message || 'Login failed';
+            showAlert(loginAlert, errorMsg, 'error');
         }
     } catch (error) {
+        console.error('❌ Exception caught:', error);
         showAlert(loginAlert, 'An error occurred. Please try again.', 'error');
     } finally {
         // Re-enable button
@@ -130,12 +165,18 @@ registerForm.addEventListener('submit', async (e) => {
     try {
         // Make API call
         const response = await AuthAPI.register(email, password, full_name);
-        console.log(response)
-        if (response.success && response.data[0].success) {
-            console.log("====inside if")
+        
+        console.log('📥 Register Response:', response);
+        
+        // Same check as login
+        if (response.success && response.data && response.data.success && response.data.data) {
+            console.log('✅ Registration successful!');
+            
+            const { user, access_token } = response.data.data;
+            
             // Store token and user data
-            Storage.setToken(response.data[0].data.access_token);
-            Storage.setUser(response.data[0].data.user);
+            Storage.setToken(access_token);
+            Storage.setUser(user);
             
             // Show success message
             showAlert(registerAlert, 'Registration successful! Redirecting...', 'success');
@@ -143,11 +184,13 @@ registerForm.addEventListener('submit', async (e) => {
             // Redirect to dashboard
             setTimeout(() => {
                 window.location.href = 'dashboard.html';
-            }, 15000);
+            }, 1500);
         } else {
-            showAlert(registerAlert, response.data.message || 'Registration failed', 'error');
+            const errorMsg = response.data?.message || 'Registration failed';
+            showAlert(registerAlert, errorMsg, 'error');
         }
     } catch (error) {
+        console.error('❌ Registration error:', error);
         showAlert(registerAlert, 'An error occurred. Please try again.', 'error');
     } finally {
         // Re-enable button
@@ -163,8 +206,15 @@ window.addEventListener('DOMContentLoaded', () => {
     const token = Storage.getToken();
     const user = Storage.getUser();
     
+    console.log('🔍 Checking auth state...');
+    console.log('   Token:', token ? token.substring(0, 30) + '...' : 'null');
+    console.log('   User:', user);
+    
     if (token && user) {
         // User is logged in, redirect to dashboard
+        console.log('👤 User already logged in, redirecting to dashboard...');
         window.location.href = 'dashboard.html';
+    } else {
+        console.log('👤 No user logged in');
     }
 });

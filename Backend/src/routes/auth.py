@@ -84,41 +84,57 @@ def login():
         # Get data from request
         data = request.get_json()
         
+        print(f"📥 Login request received: {data}")  # DEBUG
+        
         if not data:
             return jsonify(error_response("No data provided", 400))
         
         email = data.get('email', '').strip()
         password = data.get('password', '')
         
+        print(f"📧 Email: {email}")  # DEBUG
+        print(f"🔒 Password length: {len(password)}")  # DEBUG
+        
         # Validate email
         is_valid, message = validate_email(email)
         if not is_valid:
+            print(f"❌ Email validation failed: {message}")  # DEBUG
             return jsonify(error_response(message, 400))
         
         # Validate password
         if not password:
+            print("❌ Password empty")  # DEBUG
             return jsonify(error_response("Password is required", 400))
         
         # Verify credentials
         user = User.verify_password(email, password)
         
+        print(f"👤 User verification result: {user}")  # DEBUG
+        
         if not user:
+            print("❌ Invalid credentials")  # DEBUG
             return jsonify(error_response("Invalid email or password", 401))
         
         # Create access token
         access_token = create_access_token(identity=user['id'])
         
-        return jsonify(success_response({
+        response_data = {
             "user": {
                 "id": user['id'],
                 "email": user['email'],
                 "full_name": user['full_name']
             },
             "access_token": access_token
-        }, "Login successful", 200))
+        }
+        
+        print(f"✅ Login successful! Response: {response_data}")  # DEBUG
+        
+        return jsonify(success_response(response_data, "Login successful", 200))
         
     except Exception as e:
-        print(f"Login error: {e}")
+        print(f"❌ Login error: {e}")  # DEBUG
+        import traceback
+        traceback.print_exc()
         return jsonify(error_response("Login failed", 500))
 
 
