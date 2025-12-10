@@ -8,22 +8,31 @@
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
+
     <!-- Navigation Bar -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-content">
+                
+                <!-- Brand -->
                 <div class="nav-brand">
                     <h1>💰 PriceTracker</h1>
                 </div>
+
+                <!-- Menu -->
                 <div class="nav-menu">
+                    <a href="index.html" class="nav-link">🏠 Home</a>
                     <a href="dashboard.html" class="nav-link active">Dashboard</a>
                     <a href="#" class="nav-link">My Alerts</a>
                     <a href="#" class="nav-link">Orders</a>
+
+                    <!-- User -->
                     <div class="nav-user">
                         <span id="userName">User</span>
                         <button class="btn-logout" id="logoutBtn">Logout</button>
                     </div>
                 </div>
+
             </div>
         </div>
     </nav>
@@ -31,6 +40,7 @@
     <!-- Main Content -->
     <div class="dashboard-container">
         <div class="container">
+
             <!-- Welcome Section -->
             <div class="welcome-section">
                 <h2>Welcome back, <span id="userNameDisplay">User</span>! 👋</h2>
@@ -41,6 +51,7 @@
             <div class="search-section">
                 <div class="search-card">
                     <h3>🔍 Search Products</h3>
+
                     <div class="search-container">
                         <input 
                             type="text" 
@@ -48,14 +59,13 @@
                             placeholder="Search for products (e.g., iPhone 15, Nike shoes, Sony TV...)"
                             class="search-input"
                         >
-                        <button class="btn btn-primary" id="searchBtn">
-                            Search
-                        </button>
+                        <button class="btn btn-primary" id="searchBtn">Search</button>
                     </div>
-                    
-                    <!-- Image Upload Option -->
+
+                    <!-- Image Upload -->
                     <div class="upload-section">
                         <p class="upload-text">Or upload an image to search</p>
+
                         <label for="imageUpload" class="upload-label">
                             <input 
                                 type="file" 
@@ -65,6 +75,7 @@
                             >
                             <span class="upload-btn">📷 Upload Image</span>
                         </label>
+
                         <div id="imagePreview" class="image-preview" style="display: none;">
                             <img id="previewImg" src="" alt="Preview">
                             <button class="btn-remove" id="removeImage">×</button>
@@ -73,7 +84,7 @@
                 </div>
             </div>
 
-            <!-- Loading Indicator -->
+            <!-- Loading -->
             <div class="loading" id="loadingIndicator" style="display: none;">
                 <div class="spinner-large"></div>
                 <p>Searching across platforms...</p>
@@ -82,12 +93,10 @@
             <!-- Search Results -->
             <div class="results-section" id="resultsSection" style="display: none;">
                 <h3>Search Results</h3>
-                <div id="searchResults" class="products-grid">
-                    <!-- Results will be inserted here -->
-                </div>
+                <div id="searchResults" class="products-grid"></div>
             </div>
 
-            <!-- Quick Stats -->
+            <!-- Stats -->
             <div class="stats-section">
                 <div class="stat-card">
                     <div class="stat-icon">🔔</div>
@@ -96,6 +105,7 @@
                         <p>Active Alerts</p>
                     </div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon">📦</div>
                     <div class="stat-info">
@@ -103,6 +113,7 @@
                         <p>Orders Tracked</p>
                     </div>
                 </div>
+
                 <div class="stat-card">
                     <div class="stat-icon">💰</div>
                     <div class="stat-info">
@@ -112,15 +123,17 @@
                 </div>
             </div>
 
-            <!-- Recent Searches -->
+            <!-- Recent Activity -->
             <div class="recent-section">
                 <h3>📊 Recent Activity</h3>
                 <div class="recent-grid" id="recentActivity">
-                    <p class="empty-state">No recent activity yet. Start searching for products!</p>
+                    <p class="empty-state">
+                        No recent activity yet. Start searching for products!
+                    </p>
                 </div>
             </div>
 
-            <!-- Popular Categories -->
+            <!-- Categories -->
             <div class="categories-section">
                 <h3>🏷️ Popular Categories</h3>
                 <div class="categories-grid">
@@ -150,6 +163,7 @@
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 
@@ -163,5 +177,6 @@
     <!-- Scripts -->
     <script src="js/api.js"></script>
     <script src="js/dashboard.js"></script>
+
 </body>
 </html>
