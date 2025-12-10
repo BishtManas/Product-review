@@ -1,0 +1,256 @@
+/**
+ * Profile Page functionality
+ */
+
+// Check authentication
+window.addEventListener('DOMContentLoaded', () => {
+    checkAuth();
+    loadUserProfile();
+    setupEventListeners();
+});
+
+/**
+ * Check if user is authenticated
+ */
+function checkAuth() {
+    const token = Storage.getToken();
+    const user = Storage.getUser();
+    
+    if (!token || !user) {
+        window.location.href = 'index.html';
+        return;
+    }
+}
+
+/**
+ * Load user profile data
+ */
+function loadUserProfile() {
+    const user = Storage.getUser();
+    
+    if (user) {
+        // Display in navbar
+        document.getElementById('userName').textContent = user.full_name || user.email;
+        
+        // Fill profile form
+        document.getElementById('profileEmail').value = user.email;
+        document.getElementById('profileName').value = user.full_name || '';
+        
+        // Set member since date
+        if (user.created_at) {
+            const date = new Date(user.created_at);
+            document.getElementById('memberSince').textContent = date.toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric'
+            });
+        }
+    }
+}
+
+/**
+ * Setup event listeners
+ */
+function setupEventListeners() {
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+    
+    // Profile form
+    document.getElementById('profileForm').addEventListener('submit', handleProfileUpdate);
+    
+    // Password form
+    document.getElementById('passwordForm').addEventListener('submit', handlePasswordChange);
+    
+    // Delete account
+    document.getElementById('deleteAccountBtn').addEventListener('click', showDeleteModal);
+    document.getElementById('closeModal').addEventListener('click', hideDeleteModal);
+    document.getElementById('cancelDelete').addEventListener('click', hideDeleteModal);
+    document.getElementById('confirmDelete').addEventListener('click', handleDeleteAccount);
+    
+    // Close modal on outside click
+    document.getElementById('deleteModal').addEventListener('click', (e) => {
+        if (e.target.id === 'deleteModal') {
+            hideDeleteModal();
+        }
+    });
+}
+
+/**
+ * Show alert message
+ */
+function showAlert(elementId, message, type = 'error') {
+    const alert = document.getElementById(elementId);
+    alert.textContent = message;
+    alert.className = `alert ${type}`;
+    alert.style.display = 'block';
+    
+    setTimeout(() => {
+        alert.style.display = 'none';
+    }, 5000);
+}
+
+/**
+ * Handle logout
+ */
+function handleLogout() {
+    if (confirm('Are you sure you want to logout?')) {
+        Storage.clear();
+        window.location.href = 'index.html';
+    }
+}
+
+/**
+ * Handle profile update
+ */
+async function handleProfileUpdate(e) {
+    e.preventDefault();
+    
+    const full_name = document.getElementById('profileName').value.trim();
+    const btn = document.getElementById('updateProfileBtn');
+    
+    if (!full_name) {
+        showAlert('profileAlert', 'Please enter your name', 'error');
+        return;
+    }
+    
+    // Disable button
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Updating...';
+    
+    try {
+        const response = await AuthAPI.updateProfile(full_name);
+        
+        if (response.success && response.data && response.data.success) {
+            const updatedUser = response.data.data.user;
+            
+            // Update stored user
+            Storage.setUser(updatedUser);
+            
+            // Update display
+            document.getElementById('userName').textContent = updatedUser.full_name;
+            
+            showAlert('profileAlert', 'Profile updated successfully!', 'success');
+        } else {
+            showAlert('profileAlert', response.data?.message || 'Update failed', 'error');
+        }
+    } catch (error) {
+        console.error('Profile update error:', error);
+        showAlert('profileAlert', 'An error occurred', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Update Profile';
+    }
+}
+
+/**
+ * Handle password change
+ */
+async function handlePasswordChange(e) {
+    e.preventDefault();
+    
+    const currentPassword = document.getElementById('currentPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmNewPassword').value;
+    const btn = document.getElementById('changePasswordBtn');
+    
+    // Validate
+    if (!currentPassword || !newPassword || !confirmPassword) {
+        showAlert('passwordAlert', 'Please fill in all fields', 'error');
+        return;
+    }
+    
+    if (newPassword.length < 6) {
+        showAlert('passwordAlert', 'New password must be at least 6 characters', 'error');
+        return;
+    }
+    
+    if (newPassword !== confirmPassword) {
+        showAlert('passwordAlert', 'New passwords do not match', 'error');
+        return;
+    }
+    
+    if (currentPassword === newPassword) {
+        showAlert('passwordAlert', 'New password must be different from current password', 'error');
+        return;
+    }
+    
+    // Disable button
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Changing...';
+    
+    try {
+        const response = await AuthAPI.changePassword(currentPassword, newPassword);
+        
+        if (response.success && response.data && response.data.success) {
+            showAlert('passwordAlert', 'Password changed successfully!', 'success');
+            
+            // Clear form
+            document.getElementById('passwordForm').reset();
+        } else {
+            showAlert('passwordAlert', response.data?.message || 'Password change failed', 'error');
+        }
+    } catch (error) {
+        console.error('Password change error:', error);
+        showAlert('passwordAlert', 'An error occurred', 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Change Password';
+    }
+}
+
+/**
+ * Show delete modal
+ */
+function showDeleteModal() {
+    document.getElementById('deleteModal').classList.add('active');
+    document.getElementById('deletePassword').value = '';
+    document.getElementById('deletePassword').focus();
+}
+
+/**
+ * Hide delete modal
+ */
+function hideDeleteModal() {
+    document.getElementById('deleteModal').classList.remove('active');
+}
+
+/**
+ * Handle account deletion
+ */
+async function handleDeleteAccount() {
+    const password = document.getElementById('deletePassword').value;
+    const btn = document.getElementById('confirmDelete');
+    
+    if (!password) {
+        alert('Please enter your password to confirm');
+        return;
+    }
+    
+    // Final confirmation
+    if (!confirm('This is your last chance. Are you absolutely sure you want to delete your account? This action CANNOT be undone.')) {
+        return;
+    }
+    
+    // Disable button
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Deleting...';
+    
+    try {
+        const response = await AuthAPI.deleteAccount(password);
+        
+        if (response.success && response.data && response.data.success) {
+            alert('Your account has been deleted successfully. You will now be logged out.');
+            Storage.clear();
+            window.location.href = 'index.html';
+        } else {
+            alert(response.data?.message || 'Failed to delete account. Please check your password.');
+            btn.disabled = false;
+            btn.textContent = 'Yes, Delete My Account';
+        }
+    } catch (error) {
+        console.error('Account deletion error:', error);
+        alert('An error occurred while deleting your account');
+        btn.disabled = false;
+        btn.textContent = 'Yes, Delete My Account';
+    }
+}
