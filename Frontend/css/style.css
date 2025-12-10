@@ -28,17 +28,38 @@ body {
     white-space: nowrap;
 }
 
-.nav-link {
-    text-decoration: none;
-    color: #333;
-    font-weight: 600;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    transition: all 0.25s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
+@media (max-width: 768px) {
+
+    .nav-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        background: white;
+        padding: 1rem;
+        border-radius: 14px;
+        margin-top: 0.5rem;
+    }
+
+    .nav-link {
+        width: 100%;
+    }
+
+    .nav-user {
+        width: 100%;
+        padding-left: 0;
+        border-left: none;
+        padding-top: 1rem;
+        margin-left: 0;
+        border-top: 1px solid #eee;
+        justify-content: space-between;
+    }
 }
+
 
 .container {
     max-width: 1200px;
