@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartShopper Hub - About Us</title>
+    <style>
+        /* 1. Base Styles for Full Height */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* General Body and Font Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container for the About Page Content */
+        .page-sketch {
+            width: 100%;
+            padding: 0 40px;
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+            flex-grow: 1; 
+        }
+
+        /* --- Header/Navigation Bar Style (Reused from Home Page) --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #007bff;
+        }
+
+        .header .logo {
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #007bff;
+        }
+
+        .header .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            font-weight: 500;
+        }
+        
+        /* Highlight About Us link */
+        .header .nav-links a[href="#about"] {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .header .nav-links a:hover:not([href="#about"]) {
+            background-color: #e9ecef;
+        }
+
+        /* --- About Us Page Specific Styles --- */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 0 80px 0;
+            line-height: 1.6;
+        }
+
+        .about-content h1 {
+            color: #333;
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .about-content h1::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #007bff;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-left: 5px solid #ffc107;
+            background-color: #fcfcfc;
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .about-section h2 {
+            color: #007bff;
+            margin-top: 0;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        
+        .about-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .about-section ul li {
+            padding: 5px 0;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #28a745; /* Green color for comparison/value */
+        }
+        
+        .value-prop {
+            text-align: center;
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #e6f0ff;
+            border-radius: 8px;
+        }
+
+        /* --- Main Navigation Buttons Styles (Styled as a "Footer") --- */
+        .main-nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 30px 0;
+            border-top: 1px solid #eee;
+            background-color: #f8f8f8;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.03);
+        }
+
+        .main-nav-buttons button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            transition: background-color 0.2s, transform 0.2s;
+            font-weight: bold;
+        }
+
+        .main-nav-buttons button:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        .main-nav-buttons button[data-page="compare"] { background-color: #28a745; }
+        .main-nav-buttons button[data-page="review"] { background-color: #ffc107; color: #333;}
+        .main-nav-buttons button[data-page="clothing"] { background-color: #6c757d; }
+
+    </style>
+</head>
+<body>
+
+    <div class="page-sketch">
+        <div class="header">
+            <span class="logo">SmartShopper Hub</span>
+            <div class="nav-links">
+                <a href="main.html">Home</a>
+                <a href="login.html">Login</a>
+                <a href="#about">About us</a>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <h1>About PriceTracker</h1>
+            
+            <p class="value-prop">
+                In today's fast-paced e-commerce world, making an informed decision shouldn't be a challenge. <b>PriceTracker</b> is your trusted assistant, built to cut through the noise and deliver clarity on pricing and product authenticity.
+            </p>
+
+            <div class="about-section">
+                <h2>Our Mission: Clarity and Savings</h2>
+                <p>
+                    We were founded on the simple idea that consumers deserve transparency. Our platform aggregates data from leading e-commerce websites like Amazon, Flipkart, Myntra, and Ajio to give you a clear, side-by-side comparison. We save you the hassle of hopping between tabs, ensuring you always get the best deal.
+                </p>
+            </div>
+
+            <div class="about-section">
+                <h2>Key Features Explained</h2>
+                <ul>
+                    <li>
+                        <h3>Price Comparison (Compare Prices)</h3>
+                        <p>Simply paste a product URL, and we instantly fetch the current price across all major retailers. Our goal is to help you find the <span class="highlight">lowest price instantly</span>.</p>
+                    </li>
+                    <li>
+                        <h3>Review Authenticity Check (Check Reviews)</h3>
+                        <p>We analyze product review patterns to identify potential spam or fake reviews, helping you trust what you read. We provide a quick visual breakdown of the <span class="highlight">Review Score vs. Authenticity Score</span>.</p>
+                    </li>
+                    <li>
+                        <h3>Smart Sizing Guide (Size Helper)</h3>
+                        <p>Tired of returning clothes that don't fit? Input your measurements once, and our tool helps you map your size across different brand charts, making online clothing purchases simple and accurate.</p>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="about-section">
+                <h2>Why Choose SmartShopper Hub?</h2>
+                <p>
+                    We are dedicated to being a neutral, user-focused platform. We don't sell products; we sell <b>certainty</b>. Our sophisticated algorithms are always running to ensure the data is fresh, accurate, and truly helpful, allowing you to shop smarter, not harder.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // No major JS required for this static page, but the main navigation buttons still work
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.main-nav-buttons button');
+            navButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const target = e.target.textContent;
+                    alert(`Navigating to the ${target} section. (This is a placeholder action)`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
