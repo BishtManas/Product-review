@@ -204,3 +204,73 @@ def update_profile():
     except Exception as e:
         print(f"Update profile error: {e}")
         return jsonify(error_response("Failed to update profile", 500))
+    
+@auth_bp.route('/change-password', methods=['POST'])
+@jwt_required()
+def change_password():
+    """Change user password"""
+    try:
+        user_id = get_jwt_identity()
+        data = request.get_json()
+        
+        if not data:
+            return jsonify(error_response("No data provided", 400))
+        
+        old_password = data.get('old_password', '')
+        new_password = data.get('new_password', '')
+        
+        # Validate passwords
+        if not old_password or not new_password:
+            return jsonify(error_response("Both passwords are required", 400))
+        
+        is_valid, message = validate_password(new_password)
+        if not is_valid:
+            return jsonify(error_response(message, 400))
+        
+        # Change password
+        success = User.change_password(user_id, old_password, new_password)
+        
+        if success:
+            return jsonify(success_response(None, "Password changed successfully"))
+        else:
+            return jsonify(error_response("Current password is incorrect", 401))
+            
+    except Exception as e:
+        print(f"Change password error: {e}")
+        return jsonify(error_response("Failed to change password", 500))
+
+
+@auth_bp.route('/delete-account', methods=['DELETE'])
+@jwt_required()
+def delete_account():
+    """Delete user account"""
+    try:
+        user_id = get_jwt_identity()
+        data = request.get_json()
+        
+        if not data:
+            return jsonify(error_response("No data provided", 400))
+        
+        password = data.get('password', '')
+        
+        if not password:
+            return jsonify(error_response("Password is required", 400))
+        
+        # Get user
+        user = User.find_by_id(user_id)
+        if not user:
+            return jsonify(error_response("User not found", 404))
+        
+        # Verify password
+        verified = User.verify_password(user['email'], password)
+        if not verified:
+            return jsonify(error_response("Incorrect password", 401))
+        
+        # Delete user
+        User.delete_user(user_id)
+        
+        return jsonify(success_response(None, "Account deleted successfully"))
+        
+    except Exception as e:
+        print(f"Delete account error: {e}")
+        return jsonify(error_response("Failed to delete account", 500))
