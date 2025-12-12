@@ -8,7 +8,7 @@
 
 ## 🔥 Why PriceTracker?
 
-Online shopping is messy: different apps show different prices, offers come and go, and fake reviews make decisions hard. ShopScout solves that by:
+Online shopping is messy: different apps show different prices, offers come and go, and fake reviews make decisions hard. PriceTracker solves that by:
 
 * Showing **where a product is cheapest right now** across stores.
 * Tracking **price history & fluctuation** so you know whether it’s a real deal.
@@ -35,7 +35,7 @@ It’s built for shoppers who want confidence and speed — no more switching be
 
 ## 🧭 Project Vision
 
-Make online shopping transparent and trustworthy for everyone. ShopScout helps people save money, avoid scams, and find the right fit, fast.
+Make online shopping transparent and trustworthy for everyone. PriceTracker helps people save money, avoid scams, and find the right fit, fast.
 
 ---
 
