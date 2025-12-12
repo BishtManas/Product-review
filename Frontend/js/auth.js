@@ -76,23 +76,14 @@ loginForm.addEventListener('submit', async (e) => {
         const response = await AuthAPI.login(email, password);
         
         console.log('📥 Full API Response:', response);
-        console.log('   response.success:', response.success);
-        console.log('   response.data:', response.data);
         
-        // Check if we have the response body
-        if (response.data[0]) {
-            console.log('   response.data.success:', response.data[0].success);
-            console.log('   response.data.data:', response.data[0].data);
-        }
-        
-        // ⭐ CORRECT: Check response.data.success (API success) AND response.data.data (actual payload)
-        if (response.success && response.data[0] && response.data[0]) {
-            console.log('✅ All checks passed! Login successful!');
+        // Check the correct response structure
+        if (response.success && response.data && response.data.success && response.data.data) {
+            console.log('✅ Login successful!');
             
-            // Extract user and token from response.data.data
-            const { user, access_token } = response.data[0];
+            const { user, access_token } = response.data.data;
             
-            // console.log('🎫 Token:', access_token.substring(0, 30) + '...');
+            console.log('🎫 Token:', access_token.substring(0, 30) + '...');
             console.log('👤 User:', user);
             
             // Store token and user data
@@ -105,23 +96,16 @@ loginForm.addEventListener('submit', async (e) => {
             showAlert(loginAlert, 'Login successful! Redirecting...', 'success');
             
             // Redirect to dashboard
-            console.log('🔄 Redirecting to dashboard in 1.5 seconds...');
+            console.log('🔄 Redirecting to dashboard...');
             setTimeout(() => {
-                console.log('🚀 Navigating to dashboard.html');
                 window.location.href = 'dashboard.html';
             }, 1500);
         } else {
-            console.error('❌ Login check failed!');
-            console.error('   response.success:', response.success);
-            console.error('   response.data:', response.data);
-            console.error('   response.data?.success:', response.data?.success);
-            console.error('   response.data?.data:', response.data?.data);
-            
-            const errorMsg = response.data?.message || 'Login failed';
-            showAlert(loginAlert, errorMsg, 'error');
+            console.error('❌ Login failed:', response.data);
+            showAlert(loginAlert, response.data?.message || 'Login failed', 'error');
         }
     } catch (error) {
-        console.error('❌ Exception caught:', error);
+        console.error('❌ Exception:', error);
         showAlert(loginAlert, 'An error occurred. Please try again.', 'error');
     } finally {
         // Re-enable button
@@ -168,7 +152,7 @@ registerForm.addEventListener('submit', async (e) => {
         
         console.log('📥 Register Response:', response);
         
-        // Same check as login
+        // Check the correct response structure
         if (response.success && response.data && response.data.success && response.data.data) {
             console.log('✅ Registration successful!');
             
@@ -186,8 +170,7 @@ registerForm.addEventListener('submit', async (e) => {
                 window.location.href = 'dashboard.html';
             }, 1500);
         } else {
-            const errorMsg = response.data?.message || 'Registration failed';
-            showAlert(registerAlert, errorMsg, 'error');
+            showAlert(registerAlert, response.data?.message || 'Registration failed', 'error');
         }
     } catch (error) {
         console.error('❌ Registration error:', error);
