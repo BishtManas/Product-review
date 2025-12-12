@@ -1,4 +1,4 @@
-# 🚀 ShopScout — Smart Price Hunter
+# 🚀 PriceTracker — Smart Price Hunter
 
 **Find the lowest price, spot fake reviews, and discover products from any app — instantly.**
 
@@ -6,7 +6,7 @@
 
 ---
 
-## 🔥 Why ShopScout?
+## 🔥 Why PriceTracker?
 
 Online shopping is messy: different apps show different prices, offers come and go, and fake reviews make decisions hard. ShopScout solves that by:
 
