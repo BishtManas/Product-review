@@ -57,7 +57,7 @@ loginForm.addEventListener('submit', async (e) => {
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
     
-    console.log('🔍 Login attempt:', { email });
+    console.log('Login attempt:', { email });
     
     // Validate
     if (!email || !password) {
@@ -70,12 +70,12 @@ loginForm.addEventListener('submit', async (e) => {
     loginBtn.innerHTML = '<span class="spinner"></span> Signing in...';
     
     try {
-        console.log('📡 Calling API...');
+        console.log('Calling API...');
         
         // Make API call
         const response = await AuthAPI.login(email, password);
         
-        console.log('📥 Full API Response:', response);
+        console.log('Full API Response:', response);
         
         // Check the correct response structure
         if (response.status===200) {
@@ -83,29 +83,29 @@ loginForm.addEventListener('submit', async (e) => {
             
             const { user, access_token } = response.data[0].data;
             
-            console.log('🎫 Token:', access_token.substring(0, 30) + '...');
-            console.log('👤 User:', user);
+            console.log('Token:', access_token.substring(0, 30) + '...');
+            console.log('User:', user);
             
             // Store token and user data
             Storage.setToken(access_token);
             Storage.setUser(user);
             
-            console.log('💾 Stored in localStorage');
+            console.log('Stored in localStorage');
             
             // Show success message
             showAlert(loginAlert, 'Login successful! Redirecting...', 'success');
             
             // Redirect to dashboard
-            console.log('🔄 Redirecting to dashboard...');
+            console.log('Redirecting to dashboard...');
             setTimeout(() => {
                 window.location.href = 'dashboard.html';
             }, 1500);
         } else {
-            console.error('❌ Login failed:', response.data);
+            console.error('Login failed:', response.data);
             showAlert(loginAlert, response.data?.message || 'Login failed', 'error');
         }
     } catch (error) {
-        console.error('❌ Exception:', error);
+        console.error('Exception:', error);
         showAlert(loginAlert, 'An error occurred. Please try again.', 'error');
     } finally {
         // Re-enable button
@@ -185,15 +185,15 @@ window.addEventListener('DOMContentLoaded', () => {
     const token = Storage.getToken();
     const user = Storage.getUser();
     
-    console.log('🔍 Checking auth state...');
+    console.log('Checking auth state...');
     console.log('   Token:', token ? token.substring(0, 30) + '...' : 'null');
     console.log('   User:', user);
     
     if (token && user) {
         // User is logged in, redirect to dashboard
-        console.log('👤 User already logged in, redirecting to dashboard...');
+        console.log('User already logged in, redirecting to dashboard...');
         window.location.href = 'dashboard.html';
     } else {
-        console.log('👤 No user logged in');
+        console.log('No user logged in');
     }
 });
