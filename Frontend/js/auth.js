@@ -78,10 +78,10 @@ loginForm.addEventListener('submit', async (e) => {
         console.log('📥 Full API Response:', response);
         
         // Check the correct response structure
-        if (response.success && response.data && response.data.success && response.data.data) {
+        if (response.status===200) {
             console.log('✅ Login successful!');
             
-            const { user, access_token } = response.data.data;
+            const { user, access_token } = response.data[0].data;
             
             console.log('🎫 Token:', access_token.substring(0, 30) + '...');
             console.log('👤 User:', user);
@@ -146,40 +146,36 @@ registerForm.addEventListener('submit', async (e) => {
     registerBtn.disabled = true;
     registerBtn.innerHTML = '<span class="spinner"></span> Creating account...';
     
-    try {
-        // Make API call
-        const response = await AuthAPI.register(email, password, full_name);
+ try {
+    const response = await AuthAPI.register(email, password, full_name);
+    console.log('📥 Register Response:', response);
+
+    // Use correct condition
+    if (response.success === true || response.status === 200) {
         
-        console.log('📥 Register Response:', response);
-        
-        // Check the correct response structure
-        if (response.success && response.data && response.data.success && response.data.data) {
-            console.log('✅ Registration successful!');
-            
-            const { user, access_token } = response.data.data;
-            
-            // Store token and user data
-            Storage.setToken(access_token);
-            Storage.setUser(user);
-            
-            // Show success message
-            showAlert(registerAlert, 'Registration successful! Redirecting...', 'success');
-            
-            // Redirect to dashboard
-            setTimeout(() => {
-                window.location.href = 'dashboard.html';
-            }, 1500);
-        } else {
-            showAlert(registerAlert, response.data?.message || 'Registration failed', 'error');
-        }
-    } catch (error) {
-        console.error('❌ Registration error:', error);
-        showAlert(registerAlert, 'An error occurred. Please try again.', 'error');
-    } finally {
-        // Re-enable button
-        registerBtn.disabled = false;
-        registerBtn.textContent = 'Create Account';
+        const { access_token, user } = response.data[0].data;
+
+        Storage.setToken(access_token);
+        Storage.setUser(user);
+
+        showAlert(registerAlert, 'Registration successful! Redirecting...', 'success');
+
+        setTimeout(() => {
+            window.location.href = 'dashboard.html';
+        }, 1500);
+
+    } else {
+        showAlert(registerAlert, response.data?.message || 'Registration failed', 'error');
     }
+
+} catch (error) {
+    console.error('❌ Registration error:', error);
+    showAlert(registerAlert, 'An error occurred. Please try again.', 'error');
+} finally {
+    registerBtn.disabled = false;
+    registerBtn.textContent = 'Create Account';
+}
+
 });
 
 /**
