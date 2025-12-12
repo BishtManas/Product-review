@@ -98,7 +98,7 @@ loginForm.addEventListener('submit', async (e) => {
             // Redirect to dashboard
             console.log('Redirecting to dashboard...');
             setTimeout(() => {
-                window.location.href = 'dashboard.html';
+                window.location.href = 'home.html';
             }, 1500);
         } else {
             console.error('Login failed:', response.data);
@@ -161,7 +161,7 @@ registerForm.addEventListener('submit', async (e) => {
         showAlert(registerAlert, 'Registration successful! Redirecting...', 'success');
 
         setTimeout(() => {
-            window.location.href = 'dashboard.html';
+            window.location.href = 'home.html';
         }, 1500);
 
     } else {
