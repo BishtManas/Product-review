@@ -79,7 +79,7 @@ loginForm.addEventListener('submit', async (e) => {
         
         // Check the correct response structure
         if (response.status===200) {
-            console.log('✅ Login successful!');
+            console.log('Login successful!');
             
             const { user, access_token } = response.data[0].data;
             
@@ -148,7 +148,7 @@ registerForm.addEventListener('submit', async (e) => {
     
  try {
     const response = await AuthAPI.register(email, password, full_name);
-    console.log('📥 Register Response:', response);
+    console.log('Register Response:', response);
 
     // Use correct condition
     if (response.success === true || response.status === 200) {
@@ -169,7 +169,7 @@ registerForm.addEventListener('submit', async (e) => {
     }
 
 } catch (error) {
-    console.error('❌ Registration error:', error);
+    console.error('Registration error:', error);
     showAlert(registerAlert, 'An error occurred. Please try again.', 'error');
 } finally {
     registerBtn.disabled = false;
