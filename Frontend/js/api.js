@@ -88,6 +88,26 @@ const AuthAPI = {
             method: 'PUT',
             body: JSON.stringify({ full_name })
         });
+    },
+    
+    /**
+     * Change password
+     */
+    changePassword: async (old_password, new_password) => {
+        return await apiRequest('/auth/change-password', {
+            method: 'POST',
+            body: JSON.stringify({ old_password, new_password })
+        });
+    },
+    
+    /**
+     * Delete account
+     */
+    deleteAccount: async (password) => {
+        return await apiRequest('/auth/delete-account', {
+            method: 'DELETE',
+            body: JSON.stringify({ password })
+        });
     }
 };
 
