@@ -1,0 +1,95 @@
+<!-- Platform Selection Modal -->
+<div class="modal-overlay" id="platformModal">
+    <div class="platform-modal">
+        <div class="modal-header">
+            <h3>🔍 Choose Platforms to Search</h3>
+            <button class="modal-close" id="closePlatformModal">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <p class="modal-subtitle">Select where you want to search for products:</p>
+            
+            <div class="platform-selection">
+                <label class="platform-checkbox">
+                    <input type="checkbox" name="platform" value="amazon" checked>
+                    <div class="platform-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon">
+                        <span>Amazon</span>
+                    </div>
+                </label>
+                
+                <label class="platform-checkbox">
+                    <input type="checkbox" name="platform" value="flipkart" checked>
+                    <div class="platform-card">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/7/7a/Flipkart_logo.svg" alt="Flipkart">
+                        <span>Flipkart</span>
+                    </div>
+                </label>
+                
+                <label class="platform-checkbox">
+                    <input type="checkbox" name="platform" value="myntra" checked>
+                    <div class="platform-card">
+                        <img src="https://logos-world.net/wp-content/uploads/2020/11/Myntra-Logo.png" alt="Myntra">
+                        <span>Myntra</span>
+                    </div>
+                </label>
+            </div>
+            
+            <div class="search-input-modal">
+                <input 
+                    type="text" 
+                    id="modalSearchInput" 
+                    placeholder="What are you looking for?"
+                    class="modal-search-field"
+                >
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelPlatformSearch">Cancel</button>
+            <button class="btn btn-primary" id="startPlatformSearch">
+                🔍 Search Products
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Comparison Modal -->
+<div class="modal-overlay" id="comparisonModal">
+    <div class="comparison-modal">
+        <div class="modal-header">
+            <h3>⚖️ Price Comparison</h3>
+            <button class="modal-close" id="closeComparisonModal">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+            <!-- Best Deal Section -->
+            <div class="best-deal-banner">
+                <h2>🎉 Best Deal Found!</h2>
+                <div class="deal-info" id="bestDealInfo">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Comparison Table -->
+            <div class="comparison-table">
+                <h3>📊 Price Comparison</h3>
+                <div id="comparisonTableContent">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Savings Info -->
+            <div class="savings-info" id="savingsInfo">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="closeComparison">Close</button>
+            <button class="btn btn-primary" id="buyBestDeal">
+                🛒 Buy from Best Platform
+            </button>
+        </div>
+    </div>
+</div>
