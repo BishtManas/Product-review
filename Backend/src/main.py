@@ -7,21 +7,27 @@ from flask_jwt_extended import JWTManager
 from config import Config
 from database import Database
 from routes.auth import auth_bp
-from datetime import timedelta
+# from datetime import timedelta
+from routes.products import products_bp  # ⭐ ADD THIS
 
 def create_app():
     """Application factory"""
-    app = Flask(__name__)   
+    app = Flask(__name__)
     
     # Load configuration
-    # app.config['1f8f51237fb7e42e661a1a56ee1eaa1128ea3714f61e72d82e9fc428105713aa'] = Config.JWT_SECRET_KEY
-    # app.config['JWT_ACCESS_TOKEN_EXPIRES'] = timedelta(seconds=3600)
-    
     app.config['JWT_SECRET_KEY'] = Config.JWT_SECRET_KEY
     app.config['JWT_ACCESS_TOKEN_EXPIRES'] = Config.JWT_ACCESS_TOKEN_EXPIRES
-
-    # Initialize extensions
-    CORS(app)  # Enable CORS for all routes
+    
+    # Initialize CORS
+    CORS(app, resources={
+        r"/api/*": {
+            "origins": "*",
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization"]
+        }
+    })
+    
+    # Initialize JWT
     jwt = JWTManager(app)
     
     # Connect to database
@@ -29,6 +35,7 @@ def create_app():
     
     # Register blueprints
     app.register_blueprint(auth_bp)
+    app.register_blueprint(products_bp)  # ⭐ ADD THIS
     
     # Health check route
     @app.route('/')
@@ -67,4 +74,12 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
+    print("\n" + "="*60)
+    print("Starting Flask Server")
+    print("="*60)
+    print("Server: http://localhost:5000")
+    print("API Base: http://localhost:5000/api")
+    print("Health: http://localhost:5000/api/health")
+    print("="*60 + "\n")
+    
     app.run(debug=True, host='0.0.0.0', port=5000)
