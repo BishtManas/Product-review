@@ -181,7 +181,8 @@ async function handlePasswordChange(e) {
     try {
         const response = await AuthAPI.changePassword(currentPassword, newPassword);
         
-        if (response.success && response.data && response.data.success) {
+        if (response.success) {
+
             showAlert('passwordAlert', 'Password changed successfully!', 'success');
             
             // Clear form
