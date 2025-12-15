@@ -34,6 +34,34 @@ body {
     z-index: 100;
 }
 
+.nav-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* brand left, home right */
+}
+
+.nav-spacer {
+    flex: 1; /* pushes Home to the right */
+}
+
+.home-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.home-link:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #000;
+}
+
+
 .nav-content {
     display: flex;
     justify-content: space-between;
