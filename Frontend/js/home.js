@@ -190,8 +190,14 @@ const translations = {
     privacy: "प्राइवेसी पॉलिसी",
     terms: "सेवा की शर्तें",
 
+    category: "श्रेणी",
+    electronics: "इलेक्ट्रॉनिक्स",
+    clothing: "कपड़े",
+    beauty: "ब्यूटी प्रोडक्ट्स",
+    kids: "बच्चों के लिए",
+
     connect: "हमसे जुड़ें",
-    footerBottom: "पैसे बचाएं, समझदारी से खरीदारी करें"
+    footerBottom: "&copy; 2025 Flipzon पैसे बचाएं, समझदारी से खरीदारी करें"
   }
 };
 
