@@ -20,11 +20,12 @@
 
                 <!-- Navigation Links -->
                 <div class="nav-links">
-                    <a href="home.html" class="nav-link active">Home</a>
-                    <a href="#shop" class="nav-link">Shop</a>
-                    <a href="#compare" class="nav-link">Compare</a>
-                    <a href="#rating" class="nav-link">Rating</a>
-                    <a href="#fitting" class="nav-link">Fitting</a>
+                    <a href="home.html" class="nav-link active" data-i18n="navHome">Home</a>
+                    <a href="#shop" class="nav-link" data-i18n="navShop">Shop</a>
+                    <a href="#compare" class="nav-link" data-i18n="navCompare">Compare</a>
+                    <a href="#rating" class="nav-link" data-i18n="navRating">Rating</a>
+                    <a href="#fitting" class="nav-link" data-i18n="navFitting">Fitting</a>
+
                 </div>
 
                 <!-- Right Side Icons -->
@@ -34,10 +35,18 @@
                         <span class="theme-icon">🌙</span>
                     </button>
 
-                    <!-- Globe Icon -->
-                    <button class="icon-btn" title="Language">
+                <!-- Globe Icon -->
+                <div class="language-menu">
+                    <button class="icon-btn" id="languageBtn" title="Language">
                         <span class="icon">🌐</span>
                     </button>
+
+                    <div class="language-dropdown" id="languageDropdown">
+                        <div class="dropdown-item" data-lang="en">🇬🇧 English</div>
+                        <div class="dropdown-item" data-lang="hi">🇮🇳 हिन्दी</div>
+                    </div>
+                </div>
+
 
                     <!-- Cart Icon -->
                     <button class="icon-btn" title="Cart">
@@ -92,8 +101,12 @@
     <section class="hero-section">
         <div class="container">
             <div class="hero-content">
-                <h1 class="hero-title">Find the Best Deals Across All Platforms</h1>
-                <p class="hero-subtitle">Compare prices from Amazon, Flipkart, Myntra & more</p>
+                <h1 class="hero-title" data-i18n="heroTitle">Find the Best Deals Across All Platforms</h1>
+                <p class="hero-subtitle" data-i18n="heroSubtitle">Compare prices from Amazon, Flipkart, Myntra & more</p>
+
+                <input type="text" class="search-input" id="homeSearchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search for products, brands, or categories...">
+
+                <button class="search-btn" data-i18n="searchBtn">Search</button>
                 
                 <!-- Search Bar -->
                 <div class="search-wrapper">
@@ -104,8 +117,9 @@
                             placeholder="Search for products, brands, or categories..."
                             class="search-input"
                             id="homeSearchInput"
+                            data-i18n="searchPlaceholder"
                         >
-                        <button class="search-btn" id="homeSearchBtn">Search</button>
+                        <button class="search-btn" id="homeSearchBtn" data-i18n="searchBtn">Search</button>
                     </div>
                 </div>
             </div>
@@ -116,8 +130,8 @@
     <section class="trending-section">
         <div class="container">
             <div class="section-header">
-                <h2>🔥 Trending Products</h2>
-                <p>Hot deals from top platforms - Auto-updating every 5 seconds</p>
+                <h2 data-i18n="trendingTitle">🔥 Trending Products</h2>
+                <p data-i18n="trendingSubtitle">Hot deals from top platforms - Auto-updating every 5 seconds</p>
             </div>
 
             <div class="carousel-container">
@@ -209,30 +223,30 @@
     <section class="features-section">
         <div class="container">
             <div class="section-header">
-                <h2>⚖️ Compare Prices</h2>
-                <p>Compare prices of products across different platforms</p>
+                <h2 data-i18n="featuresTitle">⚖️ Compare Prices</h2>
+                <p data-i18n="featuresSubtitle">Compare prices of products across different platforms</p>
             </div>
 
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">💰</div>
-                    <h3>Best Price Guaranteed</h3>
-                    <p>We scan all platforms to find you the lowest price</p>
+                    <h3 data-i18n="feature1Title">Best Price Guaranteed</h3>
+                    <p data-i18n="feature1Desc">We scan all platforms to find you the lowest price</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">⭐</div>
-                    <h3>Review Analysis</h3>
-                    <p>Detect fake reviews and find genuine ratings</p>
+                    <h3 data-i18n="feature2Title">Review Analysis</h3>
+                    <p data-i18n="feature2Desc">Detect fake reviews and find genuine ratings</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📊</div>
-                    <h3>Price History</h3>
-                    <p>Track price changes and get the best deal timing</p>
+                    <h3 data-i18n="feature3Title">Price History</h3>
+                    <p data-i18n="feature3Desc">Track price changes and get the best deal timing</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📸</div>
-                    <h3>Image Search</h3>
-                    <p>Find products by uploading an image</p>
+                    <h3 data-i18n="feature4Title">Image Search</h3>
+                    <p data-i18n="feature4Desc">Find products by uploading an image</p>
                 </div>
             </div>
         </div>
@@ -242,8 +256,8 @@
     <section class="categories-section">
         <div class="container">
             <div class="section-header">
-                <h2>🏷️ Shop by Category</h2>
-                <p>Browse popular categories</p>
+                <h2 data-i18n="categoriesTitle">🏷️ Shop by Category</h2>
+                <p data-i18n="categoriesSubtitle">Browse popular categories</p>
             </div>
 
             <div class="categories-grid">
@@ -253,9 +267,9 @@
                         <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400&h=300&fit=crop" alt="Electronics">
                     </div>
                     <div class="category-info">
-                        <h3>📱 Electronics</h3>
-                        <p>Phones, Laptops, TVs & More</p>
-                        <button class="category-btn">Explore →</button>
+                        <h3 data-i18n="electronics">📱 Electronics</h3>
+                        <p data-i18n="electronicsDesc">Phones, Laptops, TVs & More</p>
+                        <button class="category-btn" data-i18n="exploreBtn">Explore →</button>
                     </div>
                 </div>
 
@@ -265,9 +279,9 @@
                         <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&h=300&fit=crop" alt="Clothing">
                     </div>
                     <div class="category-info">
-                        <h3>👕 Clothing</h3>
-                        <p>Fashion for Men & Women</p>
-                        <button class="category-btn">Explore →</button>
+                        <h3 data-i18n="clothing">👕 Clothing</h3>
+                        <p data-i18n="clothingDesc">Fashion for Men & Women</p>
+                        <button class="category-btn" data-i18n="exploreBtn">Explore →</button>
                     </div>
                 </div>
 
@@ -277,9 +291,9 @@
                         <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop" alt="Beauty">
                     </div>
                     <div class="category-info">
-                        <h3>💄 Beauty Products</h3>
-                        <p>Makeup, Skincare & More</p>
-                        <button class="category-btn">Explore →</button>
+                        <h3 data-i18n="beauty">💄 Beauty Products</h3>
+                        <p data-i18n="beautyDesc">Makeup, Skincare & More</p>
+                        <button class="category-btn" data-i18n="exploreBtn">Explore →</button>
                     </div>
                 </div>
 
@@ -289,9 +303,9 @@
                         <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&h=300&fit=crop" alt="Kids">
                     </div>
                     <div class="category-info">
-                        <h3>🧸 Kids</h3>
-                        <p>Toys, Clothes & Accessories</p>
-                        <button class="category-btn">Explore →</button>
+                        <h3 data-i18n="kids">🧸 Kids</h3>
+                        <p data-i18n="kidsDesc">Toys, Clothes & Accessories</p>
+                        <button class="category-btn" data-i18n="exploreBtn">Explore →</button>
                     </div>
                 </div>
             </div>
@@ -303,9 +317,9 @@
         <div class="container">
             <div class="fitting-content">
                 <div class="fitting-text">
-                    <h2>👔 Find Your Perfect Fitting Clothes</h2>
-                    <p>Upload your measurements and get size recommendations</p>
-                    <button class="btn btn-primary">Try Now</button>
+                    <h2 data-i18n="fittingTitle">👔 Find Your Perfect Fitting Clothes</h2>
+                    <p data-i18n="fittingSubtitle">Upload your measurements and get size recommendations</p>
+                    <button class="btn btn-primary" data-i18n="tryNowBtn">Try Now</button>
                 </div>
                 <div class="fitting-image">
                     <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&h=400&fit=crop" alt="Fitting">
@@ -320,14 +334,14 @@
             <div class="footer-grid">
                 <div class="footer-column">
                     <h3>⭕ Flipzon</h3>
-                    <p>Your one-stop solution for price comparison and smart shopping.</p>
+                    <p data-i18n="footerDesc">Your one-stop solution for price comparison and smart shopping.</p>
                 </div>
                 <div class="footer-column">
-                    <h4>Quick Links</h4>
-                    <a href="#">About Us</a>
-                    <a href="#">Contact</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Terms of Service</a>
+                    <h4 data-i18n="quickLinks">Quick Links</h4>
+                    <a href="#" data-i18n="aboutUs">About Us</a>
+                    <a href="#" data-i18n="contact">Contact</a>
+                    <a href="#" data-i18n="privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="terms">Terms of Service</a>
                 </div>
                 <div class="footer-column">
                     <h4>Categories</h4>
@@ -337,7 +351,7 @@
                     <a href="#">Kids</a>
                 </div>
                 <div class="footer-column">
-                    <h4>Connect With Us</h4>
+                    <h4 data-i18n="connect">Connect With Us</h4>
                     <div class="social-links">
                         <a href="#">Facebook</a>
                         <a href="#">Twitter</a>
@@ -346,7 +360,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Flipzon. Save money, shop smarter.</p>
+                <p data-i18n="footerBottom">&copy; 2024 Flipzon. Save money, shop smarter.</p>
             </div>
         </div>
     </footer>
