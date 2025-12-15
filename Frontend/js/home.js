@@ -8,6 +8,8 @@ console.log("home.js loaded");
 window.addEventListener('DOMContentLoaded', () => {
     setupThemeToggle();      // ✅ run FIRST
     initializeCarousel();
+    setupLanguageSwitcher();
+
     
     try {
         checkLoginStatus();
@@ -16,6 +18,212 @@ window.addEventListener('DOMContentLoaded', () => {
         console.error("Login system error:", e);
     }
 });
+
+// Translations
+let currentLanguage = "en";
+
+function setLanguage(lang) {
+  currentLanguage = lang;
+
+  // Text content
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  // Placeholder text
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (translations[lang][key]) {
+      el.placeholder = translations[lang][key];
+    }
+  });
+
+  // Save preference
+  localStorage.setItem("language", lang);
+}
+
+const translations = {
+  en: {
+    // Navbar
+    navHome: "Home",
+    navShop: "Shop",
+    navCompare: "Compare",
+    navRating: "Rating",
+    navFitting: "Fitting",
+    login: "Login",
+    signup: "Sign Up",
+    dashboard: "Dashboard",
+    settings: "Settings",
+    logout: "Logout",
+
+    // Hero Section
+    heroTitle: "Find the Best Deals Across All Platforms",
+    heroSubtitle: "Compare prices from Amazon, Flipkart, Myntra & more",
+    searchPlaceholder: "Search for products, brands, or categories...",
+    searchBtn: "Search",
+
+    // Trending Section
+    trendingTitle: "🔥 Trending Products",
+    trendingSubtitle: "Hot deals from top platforms - Auto-updating every 5 seconds",
+
+    // Features Section
+    featuresTitle: "⚖️ Compare Prices",
+    featuresSubtitle: "Compare prices of products across different platforms",
+
+    feature1Title: "Best Price Guaranteed",
+    feature1Desc: "We scan all platforms to find you the lowest price",
+
+    feature2Title: "Review Analysis",
+    feature2Desc: "Detect fake reviews and find genuine ratings",
+
+    feature3Title: "Price History",
+    feature3Desc: "Track price changes and get the best deal timing",
+
+    feature4Title: "Image Search",
+    feature4Desc: "Find products by uploading an image",
+
+    // Categories Section
+    categoriesTitle: "🏷️ Shop by Category",
+    categoriesSubtitle: "Browse popular categories",
+
+    electronics: "Electronics",
+    electronicsDesc: "Phones, Laptops, TVs & More",
+
+    clothing: "Clothing",
+    clothingDesc: "Fashion for Men & Women",
+
+    beauty: "Beauty Products",
+    beautyDesc: "Makeup, Skincare & More",
+
+    kids: "Kids",
+    kidsDesc: "Toys, Clothes & Accessories",
+
+    exploreBtn: "Explore →",
+
+    // Fitting Section
+    fittingTitle: "Find Your Perfect Fitting Clothes",
+    fittingSubtitle: "Upload your measurements and get size recommendations",
+    tryNowBtn: "Try Now",
+
+    // Footer
+    footerDesc: "Your one-stop solution for price comparison and smart shopping",
+    quickLinks: "Quick Links",
+    aboutUs: "About Us",
+    contact: "Contact",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+
+    connect: "Connect With Us",
+    footerBottom: "Save money, shop smarter."
+  },
+
+  hi: {
+    // Navbar
+    navHome: "होम",
+    navShop: "खरीदारी",
+    navCompare: "तुलना करें",
+    navRating: "रेटिंग",
+    navFitting: "फिटिंग",
+    login: "लॉगिन",
+    signup: "साइन अप",
+    dashboard: "डैशबोर्ड",
+    settings: "सेटिंग्स",
+    logout: "लॉगआउट",
+
+    // Hero Section
+    heroTitle: "सभी प्लेटफ़ॉर्म पर सबसे अच्छे ऑफ़र खोजें",
+    heroSubtitle: "Amazon, Flipkart, Myntra और अन्य की कीमतों की तुलना करें",
+    searchPlaceholder: "प्रोडक्ट, ब्रांड या कैटेगरी खोजें...",
+    searchBtn: "खोजें",
+
+    // Trending Section
+    trendingTitle: "🔥 ट्रेंडिंग प्रोडक्ट्स",
+    trendingSubtitle: "टॉप प्लेटफ़ॉर्म से हॉट डील्स - हर 5 सेकंड में अपडेट",
+
+    // Features Section
+    featuresTitle: "⚖️ कीमतों की तुलना करें",
+    featuresSubtitle: "अलग-अलग प्लेटफ़ॉर्म पर प्रोडक्ट की कीमतें देखें",
+
+    feature1Title: "सबसे अच्छी कीमत की गारंटी",
+    feature1Desc: "हम सभी प्लेटफ़ॉर्म स्कैन करके सबसे सस्ती कीमत दिखाते हैं",
+
+    feature2Title: "रिव्यू विश्लेषण",
+    feature2Desc: "फर्जी रिव्यू पहचानें और असली रेटिंग देखें",
+
+    feature3Title: "कीमत का इतिहास",
+    feature3Desc: "कीमतों में बदलाव ट्रैक करें और सही समय पर खरीदें",
+
+    feature4Title: "इमेज सर्च",
+    feature4Desc: "तस्वीर अपलोड करके प्रोडक्ट खोजें",
+
+    // Categories Section
+    categoriesTitle: "🏷️ कैटेगरी के अनुसार खरीदें",
+    categoriesSubtitle: "लोकप्रिय कैटेगरी ब्राउज़ करें",
+
+    electronics: "इलेक्ट्रॉनिक्स",
+    electronicsDesc: "मोबाइल, लैपटॉप, टीवी और अधिक",
+
+    clothing: "कपड़े",
+    clothingDesc: "पुरुष और महिला फैशन",
+
+    beauty: "ब्यूटी प्रोडक्ट्स",
+    beautyDesc: "मेकअप, स्किनकेयर और अधिक",
+
+    kids: "बच्चों के लिए",
+    kidsDesc: "खिलौने, कपड़े और एक्सेसरीज़",
+
+    exploreBtn: "देखें →",
+
+    // Fitting Section
+    fittingTitle: "अपने लिए परफेक्ट फिट कपड़े खोजें",
+    fittingSubtitle: "माप अपलोड करें और सही साइज की सलाह पाएं",
+    tryNowBtn: "अभी आज़माएं",
+
+    // Footer
+    footerDesc: "कीमत तुलना और स्मार्ट शॉपिंग के लिए एक ही प्लेटफ़ॉर्म",
+    quickLinks: "क्विक लिंक",
+    aboutUs: "हमारे बारे में",
+    contact: "संपर्क करें",
+    privacy: "प्राइवेसी पॉलिसी",
+    terms: "सेवा की शर्तें",
+
+    connect: "हमसे जुड़ें",
+    footerBottom: "पैसे बचाएं, समझदारी से खरीदारी करें"
+  }
+};
+
+
+function setupLanguageSwitcher() {
+    const langBtn = document.getElementById('languageBtn');
+    const langDropdown = document.getElementById('languageDropdown');
+
+    if (!langBtn || !langDropdown) return;
+
+    langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        langDropdown.classList.toggle('active');
+    });
+
+    document.addEventListener('click', () => {
+        langDropdown.classList.remove('active');
+    });
+
+    document.querySelectorAll('.language-dropdown .dropdown-item')
+        .forEach(item => {
+            item.addEventListener('click', () => {
+                const lang = item.dataset.lang;
+                setLanguage(lang); // ✅ CORRECT FUNCTION
+                langDropdown.classList.remove('active');
+            });
+        });
+
+    // Load saved language on startup
+    const savedLang = localStorage.getItem('language') || 'en';
+    setLanguage(savedLang);
+}
 
 
 /**
