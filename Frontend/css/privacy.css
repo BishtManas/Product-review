@@ -1,22 +1,44 @@
 /* ========================
-   Navbar Styles
+   THEME VARIABLES
+======================== */
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+
+    --text-color: #333;
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --border-color: #e0e0e0;
+    --link-color: #007bff;
+
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================
+   DARK MODE OVERRIDES
 ======================== */
 body.dark-theme {
-    background-color: #121212;
-    color: #eee;
+    --text-color: #e0e0e0;
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --border-color: #404040;
+    --link-color: #66aaff;
+
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
-body.dark-theme .navbar {
-    background-color: #1e1e1e;
-}
-
-body.dark-theme .footer {
-    background-color: #1e1e1e;
+/* ========================
+   GLOBAL STYLES
+======================== */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .navbar {
-    background-color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background-color: var(--bg-color);
+    box-shadow: var(--shadow);
     padding: 10px 0;
     font-family: 'Segoe UI', sans-serif;
 }
@@ -28,19 +50,20 @@ body.dark-theme .footer {
 }
 
 .nav-link {
-    color: #333;
+    color: var(--text-color);
     text-decoration: none;
     font-weight: 500;
     padding: 6px 10px;
     transition: color 0.3s;
 }
 
-.nav-link:hover, .nav-link.active {
-    color: #007bff;
+.nav-link:hover, 
+.nav-link.active {
+    color: var(--link-color);
 }
 
 .btn-home {
-    background-color: #007bff;
+    background-color: var(--link-color);
     color: #fff;
     padding: 8px 15px;
     border-radius: 5px;
@@ -53,24 +76,63 @@ body.dark-theme .footer {
     background-color: #0056b3;
 }
 
+.language-wrapper {
+    position: relative;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.language-dropdown {
+    display: none;
+    position: absolute;
+    top: 35px;
+    right: 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.language-dropdown.active {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.dropdown-item:hover {
+    background: var(--border-color);
+}
+
 /* ========================
    Hero Section
 ======================== */
 .hero-section.about-hero {
-    background: #667eea;
+    background: var(--primary-color);
     padding: 80px 0;
     text-align: center;
 }
 
 .hero-section .hero-title {
     font-size: 36px;
-    color: #333;
+    color: #fff;
     margin-bottom: 15px;
 }
 
 .hero-section .hero-subtitle {
     font-size: 18px;
-    color: #555;
+    color: #f1f1f1;
 }
 
 /* ========================
@@ -80,12 +142,13 @@ body.dark-theme .footer {
     padding: 60px 20px;
     font-family: 'Arial', sans-serif;
     line-height: 1.6;
-    color: #444;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 .privacy-section h2 {
     font-size: 24px;
-    color: #007bff;
+    color: var(--link-color);
     margin-top: 40px;
     margin-bottom: 15px;
 }
@@ -101,7 +164,7 @@ body.dark-theme .footer {
 }
 
 .privacy-section a {
-    color: #007bff;
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -113,14 +176,15 @@ body.dark-theme .footer {
    Footer Styles
 ======================== */
 .footer {
-    background-color: #5b6be6;
-    color: #eee;
+    background-color: var(--card-bg);
+    color: var(--text-color);
     padding: 40px 20px;
     font-family: 'Arial', sans-serif;
+    border-top: 1px sollid var(--border-color);
 }
 
 .footer a {
-    color: #fff;
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -137,7 +201,7 @@ body.dark-theme .footer {
 
 .footer-bottom {
     text-align: center;
-    border-top: 1px solid #444;
+    border-top: 1px solid var(--border-color);
     padding-top: 15px;
     font-size: 14px;
     color: #bbb;
