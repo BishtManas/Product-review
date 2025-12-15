@@ -2,14 +2,21 @@
 /**
  * Homepage functionality
  */
+console.log("home.js loaded");
 
 // Check if user is logged in
 window.addEventListener('DOMContentLoaded', () => {
-    checkLoginStatus();
-    setupEventListeners();
+    setupThemeToggle();      // ✅ run FIRST
     initializeCarousel();
-    setupThemeToggle();
+    
+    try {
+        checkLoginStatus();
+        setupEventListeners();
+    } catch (e) {
+        console.error("Login system error:", e);
+    }
 });
+
 
 /**
  * Check if user is logged in
@@ -218,25 +225,29 @@ window.addEventListener('resize', () => {
  */
 function setupThemeToggle() {
     const themeToggle = document.getElementById('themeToggle');
+
+    if (!themeToggle) {
+        console.error("Theme toggle button not found");
+        return;
+    }
+
     const themeIcon = themeToggle.querySelector('.theme-icon');
-    
-    // Check saved theme
-    const savedTheme = localStorage.getItem('theme') || 'light';
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
         document.body.classList.add('dark-theme');
         themeIcon.textContent = '☀️';
     }
-    
-    // Toggle theme
+
     themeToggle.addEventListener('click', () => {
         document.body.classList.toggle('dark-theme');
-        
-        if (document.body.classList.contains('dark-theme')) {
-            themeIcon.textContent = '☀️';
-            localStorage.setItem('theme', 'dark');
-        } else {
-            themeIcon.textContent = '🌙';
-            localStorage.setItem('theme', 'light');
-        }
+
+        const isDark = document.body.classList.contains('dark-theme');
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+        console.log("Theme toggled:", isDark ? "dark" : "light");
     });
 }
+
