@@ -21,7 +21,7 @@
                 <!-- Navigation Links -->
                 <div class="nav-links">
                     <a href="home.html" class="nav-link active" data-i18n="navHome">Home</a>
-                    <a href="#shop" class="nav-link" data-i18n="navShop">Shop</a>
+                    <a href="shop.html" class="nav-link" data-i18n="navShop">Shop</a>
                     <a href="#compare" class="nav-link" data-i18n="navCompare">Compare</a>
                     <a href="#rating" class="nav-link" data-i18n="navRating">Rating</a>
                     <a href="#fitting" class="nav-link" data-i18n="navFitting">Fitting</a>
@@ -49,9 +49,9 @@
 
 
                     <!-- Cart Icon -->
-                    <button class="icon-btn" title="Cart">
+                    <button class="icon-btn" title="Cart" onclick="openCart()">
                         <span class="icon">🛒</span>
-                        <span class="badge">0</span>
+                        <span class="badge" id="cart-count">0</span>
                     </button>
 
                     <!-- Profile/Login -->
