@@ -1,0 +1,285 @@
+/* =========================
+   SHOP THEME VARIABLES
+========================= */
+
+:root {
+  --bg-color: #f5f5f5;
+  --text-color: #333;
+  --card-bg: #fff;
+  --card-text-color: #555;
+  --primary-color: #5b6be6;
+
+  --shop-card-shadow: 0 12px 35px rgba(91, 107, 230, 0.15);
+  --shop-card-radius: 22px;
+
+  --btn-text: #fff;
+  --amazon: #ff9900;
+  --flipkart: #2874f0;
+  --myntra: #ff3f6c;
+  --meesho: #f43397;
+  --ajio: #2c4152;
+  --nykaa: #e80071;
+  --electronics: #08c06a;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #fff;
+  --card-bg: #2c2c2c;
+  --card-text-color: #ddd;
+  --shop-card-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+/* Navigation */
+.navbar {
+    background-color: var(--bg-color);
+    box-shadow: var(--shadow);
+    padding: 10px 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover, 
+.nav-link.active {
+    color: var(--link-color);
+}
+
+.btn-home {
+    background-color: var(--link-color);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-home:hover {
+    color: #0056b3;
+}
+
+/* =========================
+   SHOP SECTION
+========================= */
+
+.shop-section {
+  padding: 80px 40px;
+  background: var(--bg-color);
+}
+
+.shop-section .container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Section Header */
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: var(--card-text-color);
+}
+
+/* =========================
+   SHOP GRID
+========================= */
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 36px;
+}
+
+/* =========================
+   SHOP CARD
+========================= */
+
+.shop-card {
+  background: var(--card-bg);
+  color: var(--card-text-color);
+  border-radius: var(--shop-card-radius);
+  padding: 28px;
+  text-align: center;
+  box-shadow: var(--shop-card-shadow);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.shop-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(91, 107, 230, 0.12),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  pointer-events: none; /* 🔥 THIS FIXES THE ISSUE */
+}
+
+
+.shop-card:hover::before {
+  opacity: 1;
+}
+
+.shop-card:hover {
+  transform: translateY(-10px);
+}
+
+/* Product Image */
+
+.shop-card img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+.add-cart-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #5b6be6, #7f8cff);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(91, 107, 230, 0.35);
+}
+
+/* Product Title */
+
+.shop-card h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+/* Best Price */
+
+.best-price {
+  font-size: 1rem;
+  font-weight: 600;
+  color: red;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   SHOP BUTTONS
+========================= */
+
+.shop-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Common Button */
+
+.shop-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--btn-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.shop-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Brand Colors */
+
+.shop-btn.amazon {
+  background: var(--amazon);  
+}
+
+.shop-btn.flipkart {
+  background: var(--flipkart);
+}
+
+.shop-btn.myntra {
+  background: var(--myntra);
+}
+
+.shop-btn.meesho {
+  background: var(--meesho);
+}
+
+.shop-btn.ajio {
+  background: var(--ajio);
+}
+
+.shop-btn.nykaa {
+  background: var(--nykaa);
+}
+
+.shop-btn.electronics {
+  background: var(--electronics);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .shop-section {
+    padding: 60px 20px;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-buttons {
+    flex-direction: column;
+  }
+
+  .shop-btn {
+    width: 100%;
+  }
+}
