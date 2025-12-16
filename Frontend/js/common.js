@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Apply theme
     applyTheme();
 });
-
+window.currentLanguage = "en";
 window.translations = {
    en: {
     aboutTitle: "About Flipzon",
@@ -69,6 +69,33 @@ window.translations = {
     terms: "Terms of Service",
 
     connect: "Connect With Us",
+    footerBottom: "Save money, shop smarter.",
+    /* ---------- NAV ---------- */
+    navHome: "Home",
+    navShop: "Shop",
+    navCompare: "Compare",
+    navRating: "Rating",
+    navFitting: "Fitting",
+
+    /* ---------- HOME ---------- */
+    heroTitle: "Find the Best Deals Across All Platforms",
+    heroSubtitle: "Compare prices from Amazon, Flipkart, Myntra & more",
+
+    /* ---------- SHOP ---------- */
+    shopTitle: "🛍️ Shop from Multiple Apps",
+    shopSubtitle: "Choose your preferred platform and get the best deal instantly",
+    bestPrice: "Best Price:",
+    addToCart: "➕ Add to Cart",
+    addedToCart: "✅ Added",
+
+    /* ---------- ABOUT ---------- */
+    aboutTitle: "About Flipzon",
+    aboutSubtitle: "Making smart shopping simple, transparent, and affordable.",
+
+    /* ---------- FOOTER ---------- */
+    footerDesc: "Your one-stop solution for price comparison and smart shopping",
+    quickLinks: "Quick Links",
+    terms: "Terms of Service",
     footerBottom: "Save money, shop smarter."
 },
    hi: {
@@ -102,7 +129,34 @@ window.translations = {
     kids: "बच्चों के लिए",
 
     connect: "हमसे जुड़ें",
-    footerBottom: "&copy; 2025 Flipzon पैसे बचाएं, समझदारी से खरीदारी करें"
+    footerBottom: "&copy; 2025 Flipzon पैसे बचाएं, समझदारी से खरीदारी करें",
+    /* ---------- NAV ---------- */
+    navHome: "होम",
+    navShop: "खरीदारी",
+    navCompare: "तुलना",
+    navRating: "रेटिंग",
+    navFitting: "फिटिंग",
+
+    /* ---------- HOME ---------- */
+    heroTitle: "सभी प्लेटफॉर्म पर सबसे अच्छे सौदे खोजें",
+    heroSubtitle: "Amazon, Flipkart, Myntra आदि की कीमतों की तुलना करें",
+
+    /* ---------- SHOP ---------- */
+    shopTitle: "🛍️ कई ऐप्स से खरीदारी करें",
+    shopSubtitle: "अपना पसंदीदा प्लेटफॉर्म चुनें और सबसे अच्छा सौदा पाएं",
+    bestPrice: "सर्वश्रेष्ठ कीमत:",
+    addToCart: "➕ कार्ट में जोड़ें",
+    addedToCart: "✅ जोड़ा गया",
+
+    /* ---------- ABOUT ---------- */
+    aboutTitle: "Flipzon के बारे में",
+    aboutSubtitle: "स्मार्ट शॉपिंग को आसान और किफायती बनाना।",
+
+    /* ---------- FOOTER ---------- */
+    footerDesc: "कीमत तुलना और स्मार्ट शॉपिंग का एक ही प्लेटफॉर्म",
+    quickLinks: "क्विक लिंक",
+    terms: "सेवा की शर्तें",
+    footerBottom: "पैसे बचाएं, समझदारी से खरीदारी करें"
 
    }
 };
