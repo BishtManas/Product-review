@@ -108,7 +108,8 @@ body {
 }
 
 .input-wrapper input {
-  color: var(--input-text);
+  color: #5b6be6;
+  background: var(--input-bg);
 }
 
 .input-wrapper:focus-within {
