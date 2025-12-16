@@ -45,6 +45,16 @@ function setLanguage(lang) {
   localStorage.setItem("language", lang);
 }
 
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+
+  const badge = document.getElementById("cart-count");
+  if (badge) badge.textContent = count;
+}
+
+updateCartCount();
+
 const translations = {
   en: {
     // Navbar
