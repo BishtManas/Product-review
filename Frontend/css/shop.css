@@ -16,7 +16,7 @@
   --amazon: #ff9900;
   --flipkart: #2874f0;
   --myntra: #ff3f6c;
-  --meesho: #f43397;
+  --bewakoof: #f43397;
   --ajio: #2c4152;
   --nykaa: #e80071;
   --electronics: #08c06a;
@@ -244,7 +244,7 @@
   background: var(--myntra);
 }
 
-.shop-btn.meesho {
+.shop-btn.bewakoof {
   background: var(--meesho);
 }
 
