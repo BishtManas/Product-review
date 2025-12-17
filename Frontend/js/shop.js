@@ -64,7 +64,7 @@ window.translations = {
 
     /* SHOP */
     shopTitle: "🛍️ Shop from Multiple Apps",
-    shopSubtitle: "Choose your preferred platform and get the best deal instantly",
+    shopSubtitle: "Compare price from different platforms and choose from your preferred platform and get the best deal instantly",
     bestPrice: "Best Price:",
     addToCart: "➕ Add to Cart",
     addedToCart: "✅ Added",
@@ -104,7 +104,7 @@ window.translations = {
 
     /* SHOP */
     shopTitle: "🛍️ कई ऐप्स से खरीदारी करें",
-    shopSubtitle: "अपना पसंदीदा प्लेटफॉर्म चुनें और सबसे अच्छा सौदा पाएं",
+    shopSubtitle: "विभिन्न प्लेटफार्मों से कीमतों की तुलना करें और अपनी पसंदीदा प्लेटफॉर्म से सबसे अच्छा सौदा तुरंत प्राप्त करें",
     bestPrice: "सर्वश्रेष्ठ कीमत:",
     addToCart: "➕ कार्ट में जोड़ें",
     addedToCart: "✅ जोड़ा गया",
