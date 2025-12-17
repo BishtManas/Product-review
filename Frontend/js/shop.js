@@ -166,3 +166,25 @@ document.addEventListener("DOMContentLoaded", () => {
   setLanguage(savedLang);
   applyTheme();
 });
+
+// Grab search query from URL
+const params = new URLSearchParams(window.location.search);
+const searchQuery = params.get('search')?.toLowerCase() || '';
+
+const products = document.querySelectorAll('.product-card');
+
+function filterProducts(query) {
+    products.forEach(product => {
+        const name = product.dataset.name.toLowerCase();
+        if (name.includes(query)) {
+            product.style.display = 'block';
+        } else {
+            product.style.display = 'none';
+        }
+    });
+}
+
+// Run filter on page load
+if (searchQuery) {
+    filterProducts(searchQuery);
+}
