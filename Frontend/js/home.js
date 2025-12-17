@@ -475,3 +475,20 @@ function setupThemeToggle() {
     });
 }
 
+// Search functionality
+function handleSearch() {
+    const query = document.getElementById('homeSearchInput').value.trim();
+    if (!query) {
+        alert('Please enter a search term');
+        return;
+    }
+    // Send user to shop.html with query in URL
+    window.location.href = `shop.html?search=${encodeURIComponent(query)}`;
+}
+
+
+// Add event listeners
+document.getElementById('homeSearchBtn').addEventListener('click', handleSearch);
+document.getElementById('homeSearchInput').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') handleSearch();
+});
