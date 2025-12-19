@@ -24,6 +24,28 @@ function checkAuth() {
     }
 }
 
+const profileBtn = document.getElementById("profileBtn");
+const profileDropdown = document.getElementById("profileDropdown");
+
+profileBtn.addEventListener("click", () => {
+profileDropdown.classList.toggle("active");
+});
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.classList.remove("active");
+}
+});
+
+
+
+const isLoggedIn = true; // later from backend or localStorage
+
+if (!isLoggedIn) {
+  document.querySelector(".profile-menu").style.display = "none";
+}
+
 /**
  * Load user data and display
  */
