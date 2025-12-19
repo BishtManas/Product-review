@@ -97,6 +97,20 @@ function initProfileDropdown() {
   }
 }
 
+//nav pill 
+  const navPills = document.querySelectorAll(".nav-pill");
+  const path = window.location.pathname;
+  const currentPage = path.substring(path.lastIndexOf("/") + 1);
+
+  // remove active from all first (important!)
+  navPills.forEach(pill => pill.classList.remove("active"));
+
+  navPills.forEach(pill => {
+    if (pill.getAttribute("href") === currentPage) {
+      pill.classList.add("active");
+    }
+  });
+
 // Hero Carousel with Auto-swipe
 function initHeroCarousel() {
   const track = document.getElementById("heroCarouselTrack")
