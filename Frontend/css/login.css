@@ -1,0 +1,303 @@
+/* Login Page Specific Styles */
+
+/* Main Container */
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 40px 60px;
+}
+
+/* Auth Container */
+.auth-container {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Auth Card */
+.auth-card {
+  background: var(--card-bg);
+  color: var(--card-text-color);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px rgba(91, 107, 230, 0.15);
+  overflow: hidden;
+}
+
+/* Card Header with Gradient */
+.card-header {
+  background: var(--card-header-bg), #f5f6fc 100%;
+  padding: 40px 40px 30px;
+  text-align: center;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* Card Body */
+.card-body {
+  padding: 30px 40px 40px;
+  background: var(--card-body-bg);
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Input Wrapper */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1.5px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 0 16px;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input {
+  color: #5b6be6;
+  background: var(--input-bg);
+}
+
+.input-wrapper:focus-within {
+  border-color: #5b6be6;
+  box-shadow: 0 0 0 3px rgba(91, 107, 230, 0.1);
+}
+
+/* Input Icon */
+.input-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: #5b6be6;
+}
+
+/* Input Field */
+.input-wrapper input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  font-family: "Poppins", sans-serif;
+  padding: 22px 0 8px;
+  background: transparent;
+  color: #5b6be6;
+  font-weight: 500;
+}
+
+.input-wrapper input::placeholder {
+  color: transparent;
+}
+
+/* Floating Label */
+.floating-label {
+  position: absolute;
+  left: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.input-wrapper input:focus ~ .floating-label,
+.input-wrapper input.has-value ~ .floating-label,
+.input-wrapper input.focused ~ .floating-label {
+  top: 12px;
+  transform: translateY(0);
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* Toggle Password Button */
+.toggle-password {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  transition: color 0.2s ease;
+  margin-left: 8px;
+}
+
+.toggle-password:hover {
+  color: #5b6be6;
+}
+
+/* Form Options */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Checkbox Wrapper */
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-wrapper input {
+  display: none;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  margin-right: 10px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.checkbox-wrapper input:checked + .checkmark {
+  background: #5b6be6;
+  border-color: #5b6be6;
+}
+
+.checkbox-wrapper input:checked + .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Forgot Password */
+.forgot-password {
+  font-size: 0.9rem;
+  color: #555;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: #5b6be6;
+}
+
+/* Button Group for Login */
+.button-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Login Page Buttons */
+.auth-card .btn {
+  flex: 1;
+  padding: 14px 28px;
+  border-radius: 10px;
+}
+
+.auth-card .btn-primary:hover {
+  background: #4a5ad4;
+  border-color: #4a5ad4;
+}
+
+.auth-card .btn-outline {
+  background: #fff;
+  color: #5b6be6;
+  border: 2px solid #5b6be6;
+}
+
+.auth-card .btn-outline:hover {
+  background: #f0f2ff;
+}
+
+/* Social Login */
+.social-login {
+  text-align: center;
+}
+
+.social-text {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+}
+
+.social-btn.facebook {
+  color: #1877f2;
+}
+
+.social-btn.google {
+  color: #333;
+}
+
+/* Login Responsive */
+@media (max-width: 600px) {
+  .main-container {
+    padding: 10px 16px 40px;
+  }
+
+  .card-header {
+    padding: 30px 24px 24px;
+  }
+
+  .card-body {
+    padding: 24px;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .form-options {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
