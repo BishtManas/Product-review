@@ -55,6 +55,24 @@
   gap: 8px;
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 40px;      /* control logo size */
+    height: auto;
+    border-radius: 100%;
+}
+
+.logo span {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
 .icon-btn {
   background: transparent;
   border: none;
