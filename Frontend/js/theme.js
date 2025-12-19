@@ -1,7 +1,17 @@
-(function () {
-  const savedTheme = localStorage.getItem("theme");
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.getElementById("themeToggle");
+  const root = document.documentElement;
 
-  if (savedTheme) {
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }
-})();
+  const saved = localStorage.getItem("theme") || "light";
+  root.setAttribute("data-theme", saved);
+
+  if (!btn) return;
+
+  btn.addEventListener("click", () => {
+    const next =
+      root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+  });
+});
