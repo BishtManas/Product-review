@@ -1,14 +1,12 @@
-"""
-Main Flask application
-"""
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from config import Config
 from database import Database
 from routes.auth import auth_bp
+from routes.search import search_bp
 # from datetime import timedelta
-from routes.products import products_bp  # ⭐ ADD THIS
+from routes.products import products_bp
 
 def create_app():
     """Application factory"""
@@ -35,7 +33,9 @@ def create_app():
     
     # Register blueprints
     app.register_blueprint(auth_bp)
-    app.register_blueprint(products_bp)  # ⭐ ADD THIS
+    app.register_blueprint(products_bp)
+    app.register_blueprint(search_bp)
+
     
     # Health check route
     @app.route('/')
