@@ -1,6 +1,3 @@
-"""
-Helper script to create database if it doesn't exist
-"""
 import mysql.connector
 from mysql.connector import Error
 from dotenv import load_dotenv
@@ -24,12 +21,12 @@ def create_database():
             
             # Create database
             cursor.execute(f"CREATE DATABASE IF NOT EXISTS {db_name} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")
-            print(f"✅ Database '{db_name}' created successfully (or already exists)")
+            print(f"Database '{db_name}' created successfully (or already exists)")
             
             # Show databases
             cursor.execute("SHOW DATABASES")
             databases = cursor.fetchall()
-            print("\n📊 Available databases:")
+            print("\nAvailable databases:")
             for db in databases:
                 print(f"   - {db[0]}")
             
@@ -38,8 +35,8 @@ def create_database():
             return True
             
     except Error as e:
-        print(f"❌ Error: {e}")
-        print("\n💡 Troubleshooting:")
+        print(f"Error: {e}")
+        print("\nTroubleshooting:")
         print("   1. Check if MySQL is running")
         print("   2. Verify DB_USER and DB_PASSWORD in .env")
         print("   3. Make sure MySQL user has CREATE DATABASE privilege")
@@ -47,6 +44,6 @@ def create_database():
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("🗄️  Database Creation Script")
+    print("Database Creation Script")
     print("=" * 60)
     create_database()

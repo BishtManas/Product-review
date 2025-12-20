@@ -16,17 +16,17 @@ class Database:
                 database=Config.DB_NAME
             )
             if self.connection.is_connected():
-                print("✅ Successfully connected to MySQL database")
+                print("Successfully connected to MySQL database")
                 return self.connection
         except Error as e:
-            print(f"❌ Error connecting to MySQL: {e}")
+            print(f"Error connecting to MySQL: {e}")
             return None
     
     def disconnect(self):
         """Close database connection"""
         if self.connection and self.connection.is_connected():
             self.connection.close()
-            print("🔌 MySQL connection closed")
+            print("MySQL connection closed")
     
     def execute_query(self, query, params=None):
         """Execute a query (INSERT, UPDATE, DELETE)"""
@@ -39,7 +39,7 @@ class Database:
             self.connection.commit()
             return cursor.lastrowid
         except Error as e:
-            print(f"❌ Error executing query: {e}")
+            print(f"Error executing query: {e}")
             self.connection.rollback()
             return None
         finally:
@@ -56,7 +56,7 @@ class Database:
             result = cursor.fetchone()
             return result
         except Error as e:
-            print(f"❌ Error fetching data: {e}")
+            print(f"Error fetching data: {e}")
             return None
         finally:
             cursor.close()
@@ -72,7 +72,7 @@ class Database:
             results = cursor.fetchall()
             return results
         except Error as e:
-            print(f"❌ Error fetching data: {e}")
+            print(f"Error fetching data: {e}")
             return []
         finally:
             cursor.close()
@@ -194,9 +194,9 @@ class Database:
         for table_sql in tables:
             try:
                 self.execute_query(table_sql)
-                print(f"✅ Table created successfully")
+                print(f"Table created successfully")
             except Error as e:
-                print(f"❌ Error creating table: {e}")
+                print(f"Error creating table: {e}")
 
 # Global database instance
 # db = Database()

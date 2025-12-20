@@ -5,13 +5,12 @@ class Product:
     """Product model for managing product information"""
     
     @staticmethod
-    def create(product_name, category=None, brand=None, image_url=None, description=None):
+    def create(product_name, category=None, brand=None,image_url=None, product_link=None, description=None):
         """Create a new product"""
         query = """
-            INSERT INTO products (product_name, category, brand, image_url, description)
-            VALUES (%s, %s, %s, %s, %s)
+            INSERT INTO products(product_name, category, brand, image_url, product_link, description)VALUES (%s, %s, %s, %s, %s, %s)
         """
-        product_id = Database.execute_query(query, (product_name, category, brand, image_url, description))
+        product_id = Database.execute_query(query, (product_name, category, brand, image_url, product_link, description))
         return product_id
     
     @staticmethod
@@ -28,7 +27,9 @@ class Product:
             WHERE product_name LIKE %s 
             ORDER BY created_at DESC
         """
-        return Database.fetch_all(query, (f"%{search_term}%",))
+        db = Database()     # object banaya
+        db.connect()
+        return db.fetch_all(query, (f"%{search_term}%",))
     
     @staticmethod
     def get_all_products(limit=100, offset=0):
@@ -43,7 +44,7 @@ class Product:
     @staticmethod
     def update_product(product_id, **kwargs):
         """Update product information"""
-        allowed_fields = ['product_name', 'category', 'brand', 'image_url', 'description']
+        allowed_fields = ['product_name', 'category', 'brand', 'image_url','product_link', 'description']
         update_fields = []
         values = []
         
@@ -131,7 +132,9 @@ class ProductListing:
             ORDER BY current_price ASC 
             LIMIT 1
         """
-        return Database.fetch_one(query, (product_id,))
+        db = Database()     # object banaya
+        db.connect()
+        return db.fetch_one(query, (product_id,))
     
     @staticmethod
     def update_price(listing_id, new_price, in_stock=True):
