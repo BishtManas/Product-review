@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipzon - Price History</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .price-history-section {
+            padding: 60px 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+        }
+        .price-history-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .search-box input {
+            padding: 12px 20px;
+            width: 300px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--input-bg);
+            color: var(--input-text);
+            outline: none;
+            transition: border 0.3s, background 0.3s;
+        }
+        .search-box input:focus {
+            border-color: var(--primary-color);
+        }
+        .search-box button {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .search-box button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Product Info */
+        .product-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .product-info img {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .product-info .product-details {
+            max-width: 400px;
+        }
+        .product-info .product-details h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Platform Prices */
+        .platform-prices {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        .platform-card {
+            background-color: var(--card-bg);
+            color: var(--card-text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            width: 180px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .platform-card img {
+            width: 80px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .platform-card .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .platform-card.lowest .price {
+            color: #28a745; /* green for lowest price */
+            font-weight: 700;
+        }
+
+        .chart-container {
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+    </style>
+</head>
+<body class="home-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="nav-brand">
+                    <div class="logo">
+                        <img src="assets/images/logo.png" alt="Flipzon Logo">
+                        <span>Flipzon</span>
+                    </div>
+                </div>
+
+                <div class="nav-search">
+                    <input type="text" placeholder="search bar" class="search-input" id="navSearchInput">
+                </div>
+
+                <!-- Right Side Icons -->
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Cart Icon -->
+                    <button class="icon-btn" title="Cart" onclick="openCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="badge" id="cart-count">0</span>
+                    </button>
+
+                    <!-- Profile/Login -->
+                    <div class="profile-menu">
+                        <button class="icon-btn profile-btn" id="profileBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="user-label">user</span>
+                        </button>
+
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <!-- Shows when NOT logged in -->
+                            <div id="notLoggedIn">
+                                <a href="index.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span>Login</span>
+                                </a>
+                                <a href="index.html#register" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="8.5" cy="7" r="4"></circle>
+                                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                                    </svg>
+                                    <span>Sign Up</span>
+                                </a>
+                            </div>
+                            <!-- Shows when logged in -->
+                            <div id="loggedIn" style="display: none;">
+                                <div class="dropdown-user">
+                                    <div class="user-avatar">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="user-name" id="dropdownUserName">User</div>
+                                        <div class="user-email" id="dropdownUserEmail">user@example.com</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="dashboard.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="profile.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                    <span>Profile</span>
+                                </a>
+                                <a href="#" class="dropdown-item" id="logoutDropdown">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                        <polyline points="16 17 21 12 16 7"></polyline>
+                                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                                    </svg>
+                                    <span>Logout</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="main-nav">
+            <div class="nav-links">
+                <a href="home.html" class="nav-pill active">Home</a>
+                <a href="shop.html" class="nav-pill">Shop</a>
+                <a href="home.html#trending" class="nav-pill">Trending</a>
+                <a href="about.html" class="nav-pill">About us</a>
+            </div>
+                <!-- <div class="nav-search">
+                    <input type="text" placeholder="search bar" class="search-input" id="navSearchInput">
+                </div> -->
+            </div>
+        </div>
+    </nav>
+
+    <section class="price-history-section">
+        <h2>Price & Platform Comparison</h2>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" id="productInput" placeholder="Enter product name or paste URL">
+            <button onclick="searchProduct()">Search</button>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info" id="productInfo" style="display:none;">
+            <img id="productImage" src="" alt="Product Image">
+            <div class="product-details">
+                <h3 id="productName"></h3>
+                <p>We scan all top platforms to find you the <strong>lowest price</strong>. Compare prices and track price changes over time.</p>
+            </div>
+        </div>
+
+        <!-- Platform Prices -->
+        <div class="platform-prices" id="platformPrices">
+            <!-- dynamically inserted -->
+        </div>
+
+        <!-- Price History Chart -->
+        <div class="chart-container">
+            <canvas id="priceChart"></canvas>
+        </div>
+    </section>
+
+    <script>
+        // Example platform data
+        const platforms = [
+            {name: "Amazon", logo: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"},
+            {name: "Flipkart", logo: "https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/fkheaderlogo_exploreplus-44005d.svg"},
+            {name: "Myntra", logo: "https://aartisto.com/wp-content/uploads/2020/11/myntra.png"}
+        ];
+
+        function searchProduct() {
+            const input = document.getElementById("productInput").value.trim();
+            if(!input) return alert("Please enter a product name or URL!");
+
+            // Show product info (placeholder for demo)
+            document.getElementById("productInfo").style.display = "flex";
+            document.getElementById("productName").innerText = input.includes("http") ? "Product from URL" : input;
+            document.getElementById("productImage").src = "https://m.media-amazon.com/images/I/71657TiFeHL._AC_UY218_.jpg";
+
+            // Generate random prices for demo
+            const prices = platforms.map(p => ({...p, price: Math.floor(Math.random() * 20000 + 1000)}));
+            const lowestPrice = Math.min(...prices.map(p=>p.price));
+
+            const platformContainer = document.getElementById("platformPrices");
+            platformContainer.innerHTML = "";
+            prices.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "platform-card" + (p.price===lowestPrice ? " lowest" : "");
+                card.innerHTML = `
+                    <img src="${p.logo}" alt="${p.name}">
+                    <div class="price">Rs. ${p.price.toLocaleString()}</div>
+                `;
+                platformContainer.appendChild(card);
+            });
+
+            // Update Chart
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            if(window.priceChart) window.priceChart.destroy();
+            window.priceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+                    datasets: [{
+                        label: 'Price in INR',
+                        data: prices.map(p => p.price),
+                        borderColor: 'var(--primary-color)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: 'var(--text-color)' }
+                        }
+                    },
+                    scales: {
+                        x: { ticks: { color: 'var(--text-color)' }, grid: { color: 'var(--border-color)' } },
+                        y: { ticks: { color: 'var(--text-color)' }, grid: { color: 'var(--border-color)' } }
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="js/home.js"></script>
+</body>
+</html>
