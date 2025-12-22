@@ -1,6 +1,7 @@
 # app.py
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 import time
 import random
 from scraper_service import scrape_product_data, analyze_reviews # Import our simulated services
@@ -75,3 +76,42 @@ def check_reviews():
 if __name__ == '__main__':
     # Use a port other than 5000 if needed (e.g., 8000)
     app.run(debug=True, port=8000)
+
+app = Flask(__name__)
+CORS(app)  # 🔥 allows frontend to talk to backend
+
+@app.route("/analyze", methods=["POST"])
+def analyze():
+    data = request.json
+    product_url = data.get("url")
+
+    if not product_url:
+        return jsonify({"error": "No URL provided"}), 400
+
+    # 🔥 SIMULATED review analysis (safe for college)
+    fake_percentage = random.randint(15, 45)
+    genuine_percentage = 100 - fake_percentage
+    trust_score = random.randint(60, 90)
+
+    response = {
+        "platform": detect_platform(product_url),
+        "fake_reviews": fake_percentage,
+        "genuine_reviews": genuine_percentage,
+        "trust_score": trust_score,
+        "verdict": "⚠️ Mixed Reviews" if fake_percentage > 30 else "✅ Mostly Genuine"
+    }
+
+    return jsonify(response)
+
+def detect_platform(url):
+    if "amazon" in url:
+        return "Amazon"
+    elif "flipkart" in url:
+        return "Flipkart"
+    elif "myntra" in url:
+        return "Myntra"
+    else:
+        return "Unknown Platform"
+
+if __name__ == "__main__":
+    app.run(debug=True)
