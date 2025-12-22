@@ -583,6 +583,25 @@
   color: var(--primary-color);
 }
 
+/* Remove underline + weird white line */
+.feature-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Remove focus outline / border flash */
+.feature-link:focus,
+.feature-link:active {
+    outline: none;
+    border: none;
+}
+
+/* Make hover effect smooth */
+.feature-link:hover .feature-card {
+    transform: translateY(-6px);
+}
+
 .feature-card h3 {
   color: var(--text-color);
   margin-bottom: 8px;
