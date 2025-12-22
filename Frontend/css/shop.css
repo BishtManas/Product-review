@@ -1,4 +1,23 @@
 /* Navigation */
+:root {
+  /* Brand colors */
+  --amazon: #ff9900;
+  --flipkart: #2874f0;
+  --myntra: #ff3f6c;
+  --ajio: #2c4152;
+  --nykaa: #e80071;
+  --bewakoof: #000000;
+  --electronics: #6c5ce7;
+
+  /* Button text */
+  --btn-text: #ffffff;
+
+  /* Card */
+  --card-text-color: #555;
+  --shop-card-radius: 16px;
+  --shop-card-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
 .navbar {
     background-color: var(--bg-color);
     box-shadow: var(--shadow);
@@ -36,7 +55,8 @@
 }
 
 .btn-home:hover {
-    color: #0056b3;
+    color: #fff;
+    background-color: #0056b3
 }
 
 /* =========================
