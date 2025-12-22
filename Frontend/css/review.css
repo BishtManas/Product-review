@@ -1,0 +1,48 @@
+.review-analyzer {
+  padding: 80px 20px;
+  background: var(--bg-color);
+  text-align: center;
+}
+
+.review-input,
+.review-textarea {
+  width: 100%;
+  max-width: 600px;
+  padding: 14px;
+  margin: 12px auto;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+  font-size: 1rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.analyze-btn {
+  margin-top: 16px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analysis-result {
+  margin-top: 30px;
+  text-align: left;
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.review-good {
+  color: #2ecc71;
+}
+
+.review-fake {
+  color: #e74c3c;
+}
+
+.review-sus {
+  color: #f39c12;
+}
