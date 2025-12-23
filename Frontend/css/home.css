@@ -1,4 +1,22 @@
 /* Homepage Specific Styles */
+.back-arrow-container {
+    width: 100%;
+    padding: 10px 20px;
+}
+
+.back-arrow {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-color); /* adapts automatically */
+    transition: color 0.3s ease;
+}
+
+/* Optional hover effect */
+.back-arrow:hover {
+    color: var(--primary-color);
+}
 
 /* Override navbar styles for homepage */
 .home-page .navbar {
