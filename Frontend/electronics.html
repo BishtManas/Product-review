@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipzon - Electronics</title>
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body class="home-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="nav-brand">
+                    <div class="logo">
+                        <img src="assets/images/logo.png" alt="Flipzon Logo">
+                        <span>Flipzon</span>
+                    </div>
+                </div>
+
+                <div class="nav-search">
+                    <input type="text" placeholder="search bar" class="search-input" id="navSearchInput">
+                </div>
+
+                <!-- Right Side Icons -->
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Cart Icon -->
+                    <button class="icon-btn" title="Cart" onclick="openCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="badge" id="cart-count">0</span>
+                    </button>
+
+                    <!-- Profile/Login -->
+                    <div class="profile-menu">
+                        <button class="icon-btn profile-btn" id="profileBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="user-label">user</span>
+                        </button>
+
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <!-- Shows when NOT logged in -->
+                            <div id="notLoggedIn">
+                                <a href="index.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span>Login</span>
+                                </a>
+                                <a href="index.html#register" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="8.5" cy="7" r="4"></circle>
+                                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                                    </svg>
+                                    <span>Sign Up</span>
+                                </a>
+                            </div>
+                            <!-- Shows when logged in -->
+                            <div id="loggedIn" style="display: none;">
+                                <div class="dropdown-user">
+                                    <div class="user-avatar">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="user-name" id="dropdownUserName">User</div>
+                                        <div class="user-email" id="dropdownUserEmail">user@example.com</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="dashboard.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="profile.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                    <span>Profile</span>
+                                </a>
+                                <a href="#" class="dropdown-item" id="logoutDropdown">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                        <polyline points="16 17 21 12 16 7"></polyline>
+                                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                                    </svg>
+                                    <span>Logout</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="main-nav">
+                <div class="nav-links">
+                    <a href="home.html" class="nav-pill active">Home</a>
+                    <a href="shop.html" class="nav-pill">Shop</a>
+                    <a href="home.html#trending" class="nav-pill">Trending</a>
+                    <a href="about.html" class="nav-pill">About us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="shop-grid">
+
+    <!-- 1. Smart TV -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSqQyH07_1bMQTn3VCNGWkbaa0MdbrO0WmaPq8hQmkwh9Oh_Z3_ECzTuF1w3EiHKhWNeOwWzamYsmSSPJHbZizUDaLA2KuiW9V2U4QIdxYB" alt="Smart TV">
+        <h4>Samsung 43” Smart LED TV</h4>
+        <p class="best-price"><span>Best Price:</span> ₹35,900</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn"
+            data-id="tv-samsung"
+            data-name="Samsung 43 Smart TV"
+            data-price="35000"
+            data-image="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSqQyH07_1bMQTn3VCNGWkbaa0MdbrO0WmaPq8hQmkwh9Oh_Z3_ECzTuF1w3EiHKhWNeOwWzamYsmSSPJHbZizUDaLA2KuiW9V2U4QIdxYB">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Samsung-inches-Ultra-Smart-UA43BU8570ULXL/dp/B09Y66Y69Y?th=1" class="shop-btn amazon">Amazon<br>₹35,000</a>
+          <a href="https://www.flipkart.com/samsung-108-cm-43-inch-ultra-hd-4k-led-smart-tizen-tv/p/itm8af7680c9877b?pid=TVSGYWKBF2FFP6PT&lid=LSTTVSGYWKBF2FFP6PTBJDFL8&marketplace=FLIPKART&cmpid=content_television_8965229628_gmc" class="shop-btn flipkart">Flipkart<br>₹35,900</a>
+        </div>
+      </div>
+
+      <!-- 2. Washing Machine -->
+      <div class="shop-card">
+        <img src="https://th.bing.com/th?id=OPAC.UUxssJDx0Xy%2bow474C474&w=220&h=210&c=17&o=5&dpr=1.3&pid=21.1&ucfimg=1" alt="Washing Machine">
+        <h4>LG 7kg Washing Machine</h4>
+        <p class="best-price"><span>Best Price:</span> ₹24,474</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="wash-lg" data-name="LG Washing Machine" data-price="24474">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/dp/B06XC2S2H9?utf-8" class="shop-btn amazon">Amazon<br>₹44,990</a>
+          <a href="https://www.flipkart.com/black-decker-8-kg-fully-automatic-front-load-washing-machine-in-built-heater-black-white/p/itme602e2c650415?pid=WMNGT4PPQCH46AHG&lid=LSTWMNGT4PPQCH46AHGEIFWNH&marketplace=FLIPKART" class="shop-btn flipkart">Flipkart<br>₹24,474</a>
+        </div>
+      </div>
+
+      <!-- 3. Refrigerator -->
+      <div class="shop-card">
+        <img src="https://m.media-amazon.com/images/I/61+E-5UjmgL.jpg" alt="Fridge">
+        <h4>Whirlpool Double Door Fridge</h4>
+        <p class="best-price"><span>Best Price:</span> ₹36,490</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="fridge" data-name="Whirlpool Fridge" data-price="36490">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Whirlpool-IFPRO-INV-CNV-370/dp/B0C1G8QQL7" class="shop-btn amazon">Amazon<br>₹36,490</a>
+          <a href="https://www.flipkart.com/whirlpool-327-l-frost-free-double-door-2-star-refrigerator/p/itm88e1d93dbe681?pid=RFRGTTGS6TTNQK7Y&lid=LSTRFRGTTGS6TTNQK7Y097UT5&marketplace=FLIPKART&cmpid=content_refrigerator-new_8965229628_gmc" class="shop-btn flipkart">Flipkart<br>₹36,799</a>
+        </div>
+      </div>
+
+      <!-- 4. Air Conditioner -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQA_UOIwSJLAVpsQVuM4aDsP7x4hroCxl7e_D6D3fCCPa1Yx5gzHwl4TZ8ftsT0JeFpkMPEafkSRbNtrRtEM5V2sOyluC6Os35A_Mdz5gh54fXGnNYgcoeQ" alt="AC">
+        <h4>Voltas 1.5 Ton Split AC</h4>
+        <p class="best-price"><span>Best Price:</span> ₹40,870</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="ac-voltas" data-name="Voltas AC" data-price="40870">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.voltas.com/products/voltas-smartair-inverter-ac-1-5-ton-5-star-185v-vertis-smart-elite-gold-with-iot?variant=43319162405050&country=IN&currency=INR&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AfmBOopH1X7v56wAQJyjZq0NIybiOK2JMfhMPO-v-XViAY52qDs7z1WYUiQ" class="shop-btn amazon">Amazon<br>₹40,870</a>
+          <a href="https://www.amazon.in/Voltas-Inverter-Copper-Adjustable-Anti-dust/dp/B0D1NXXXPD?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&psc=1&smid=A3K8GDUW67973J" class="shop-btn electronics">Voltas<br>₹41,450</a>
+        </div>
+      </div>
+
+      <!-- 5. Microwave -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0lsksphotLKp97A6GWuiauPwYgXIm4XHs6Q&s">
+        <h4>IFB Microwave Oven</h4>
+        <p class="best-price"><span>Best Price:</span> ₹15,420</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="micro-ifb" data-name="IFB Microwave" data-price="15420">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.reliancedigital.in/product/ifb-30-litres-rotisserie-convection-microwave-oven-30frc2" class="shop-btn electronics">Reliance Digital<br>₹17,490</a>
+          <a href="https://www.flipkart.com/ifb-30-l-360-motorised-rotisserie-dual-heater-technology-convection-microwave-oven/p/itm934614bae0eae?pid=MRCEFTRWYHXDHPDA&lid=LSTMRCEFTRWYHXDHPDAMTDE9P&marketplace=FLIPKART&cmpid=content_microwave-new_8965229628_gmc" class="shop-btn flipkart">Flipkart<br>₹15,420</a>
+        </div>
+      </div>
+
+      <!-- 6. Mixer Grinder -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQgq9Oabr8RlqcHCPQ2XM4hkMtSlZYSV7SFrQ7X-IVTtlZRmeE1V7OYzV0DNXIAF2FRxFloJ1goOoR3XKRLW5uDnDNpnM-wuYtLDoTA_E4V9ROVrRSzKOZg-738EaTIipMWcuc7fg&usqp=CAc">
+        <h4>Philips Mixer Grinder</h4>
+        <p class="best-price"><span>Best Price:</span> ₹7,699</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="mixer" data-name="Philips Mixer" data-price="7682">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Philips-HL7707-00-750-Watt-Grinder/dp/B07GL1976K?source=ps-sl-shoppingads-lpcontext&ref_=fplfs&smid=A2FED6VUR4SH7E&th=1" class="shop-btn amazon">Amazon<br>₹7,682</a>
+          <a href="https://www.flipkart.com/philips-hl7707-01-avance-collection-750-w-mixer-grinder-gear-drive-technology-powerchop-technology-4-jars-black/p/itmda1906f4a33c3?pid=MIXF8AGGH7ZUGS8U&lid=LSTMIXF8AGGH7ZUGS8UMHJ4OU&marketplace=FLIPKART" class="shop-btn flipkart">Flipkart<br>₹7,699</a>
+        </div>
+      </div>
+
+      <!-- 7. Laptop -->
+      <div class="shop-card">
+        <img src="https://m.media-amazon.com/images/I/71vFKBpKakL._SX679_.jpg">
+        <h4>Dell Inspiron Laptop</h4>
+        <p class="best-price"><span>Best Price:</span> ₹50,999</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="laptop-dell" data-name="Dell Laptop" data-price="50999">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Dell-Inspiron-3530-i5-1334U-Processor/dp/B0F8BM2CNN/ref=asc_df_B0F8BM2CNN?mcid=393195f1fb2f3a84b5080f22795fa84f&tag=googleshopdes-21&linkCode=df0&hvadid=709855510254&hvpos=&hvnetw=g&hvrand=6194986960619587136&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9210541&hvtargid=pla-2438605786943&psc=1&gad_source=1" class="shop-btn amazon">Amazon<br>₹50,999</a>
+          <a href="https://www.dellstore.com/dell-16-laptop-odc1625001201rins1.html?tfcid=30223580&gacd=10415953-9027-5761040-297509714-0&dgc=PLA&SA360CID=22917894123&gclsrc=aw.ds&&gad_source=1&gad_campaignid=22917894123&gbraid=0AAAAABhNOB3-WW0gqpd-PihzopsGCpkSz&gclid=CjwKCAiA9aPKBhBhEiwAyz82Jz6VcEFTNeFkyXxEMG5gBKgtM6JF0gquPIOQZ8wo7CKaj6RRekCJHBoCqawQAvD_BwE" class="shop-btn electronics">Dell Store<br>₹63,589</a>
+        </div>
+      </div>
+
+      <!-- 8. Headphones -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSFdVd8e580A9BQjZSzb3Ds2Y0Q8wfbLylclcLy-NpZ95eEMzD7hCR6f8YYc3L6Ue3fYLwPBlhRQe7gDA0RDapJm_9Td5osg_FqJEJbE-q-8l-zYkgTJ-2O78QF5TiINIg7frIrCA&usqp=CAc">
+        <h4>Boat Rockerz Headphones</h4>
+        <p class="best-price"><span>Best Price:</span> ₹1,999</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="headphone" data-name="Boat Headphones" data-price="1999">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/boAt-Rockerz-650-Pro-Headphones/dp/B0DV5J28LW/ref=asc_df_B0DV5J28LW?mcid=c0da44caa35f36e4ba12832c97bfd68f&tag=googleshopdes-21&linkCode=df0&hvadid=709962856211&hvpos=&hvnetw=g&hvrand=12411851092894979228&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9210541&hvtargid=pla-2405996379335&gad_source=1&th=1" class="shop-btn amazon">Amazon<br>₹2,799</a>
+          <a href="https://www.boat-lifestyle.com/products/boat-rockerz-421-wireless-headphones?variant=42060126716002&country=IN&currency=INR&srsltid=AfmBOoo2NsUZ--tAWUHaFGPOsOM0DP5p6S1wVrW_0yzELn_DXknS0GH9YBI" class="shop-btn electronics">boAt<br>₹1,999</a>
+        </div>
+      </div>
+
+      <!-- 9. Smart Watch -->
+      <div class="shop-card">
+        <img src="https://m.media-amazon.com/images/I/61epn29QG0L._SX679_.jpg">
+        <h4>Noise Smart Watch</h4>
+        <p class="best-price"><span>Best Price:</span> ₹1,099</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="watch-noise" data-name="Noise Watch" data-price="2199">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Noise-ColorFit-Bluetooth-instacharge-Functional/dp/B0BGSV43WY/ref=asc_df_B0BGSV43WY?mcid=7112357b995f34debfdcfd437e7dace2&tag=googleshopdes-21&linkCode=df0&hvadid=709962856442&hvpos=&hvnetw=g&hvrand=12341693872232616502&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9210541&hvtargid=pla-1934440266699&gad_source=1&th=1" class="shop-btn amazon">Amazon<br>₹2,199</a>
+          <a href="https://www.flipkart.com/noise-colorfit-icon-2-1-8-display-bluetooth-calling-ai-voice-assistant-smartwatch/p/itmd4cd819eadb9f?pid=SMWGEH7VGYMGCP3V&lid=LSTSMWGEH7VGYMGCP3VXIJHDY&marketplace=FLIPKART&store=ajy%2Fbuh&spotlightTagId=default_BestsellerId_ajy%2Fbuh&srno=b_1_4&otracker=browse&fm=organic&iid=bd256cf7-9d72-4c4e-8e3d-f83da22751ee.SMWGEH7VGYMGCP3V.SEARCH&ppt=browse&ppn=browse&ssid=ga7c8jiauo0000001766475051020" class="shop-btn flipkart">Flipkart<br>₹1,099</a>
+        </div>
+      </div>
+
+      <!-- 10. Tablet -->
+      <div class="shop-card">
+        <img src="https://m.media-amazon.com/images/I/61NGnpjoRDL._SX679_.jpg">
+        <h4>Samsung Galaxy Tab</h4>
+        <p class="best-price"><span>Best Price:</span> ₹21,499</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="tab" data-name="Samsung Tablet" data-price="18990">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Samsung-Galaxy-Display-Refresh-Storage/dp/B0FNWNZZ1B/ref=asc_df_B0FNWNZZ1B?mcid=a9e82eaa45f53cb18b0e3b189d394220&tag=googleshopdes-21&linkCode=df0&hvadid=709855510308&hvpos=&hvnetw=g&hvrand=7830738052835054743&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9210541&hvtargid=pla-2450266882525&gad_source=1&th=1" class="shop-btn amazon">Amazon<br>₹28,689</a>
+          <a href="https://www.flipkart.com/samsung-galaxy-tab-a9-8-gb-ram-128-rom-11-0-inch-wi-fi-5g-tablet-graphite/p/itm29a61f8cbaa86?pid=TABGTF4G3RPUDTVQ&lid=LSTTABGTF4G3RPUDTVQPA5CZO&marketplace=FLIPKART&cmpid=content_tablet_23013654687_g_8965229628_gmc_pla&tgi=sem,1,G,11214002,g,search,,774151532861,,,,c,,,,,,,&entryMethod=23013654687&&cmpid=content_23013654687_gmc_pla&gad_source=1&gad_campaignid=23013654687&gbraid=0AAAAADxRY5__jcoy4OXK4oUsYCpOA4Imi&gclid=CjwKCAiA9aPKBhBhEiwAyz82JyS0cWk3z2_Im5IkNxP6e30lNMIgiqTsuNGHTy7Sy-HdX02UotsMkhoCfpYQAvD_BwE" class="shop-btn flipkart">Flipkart<br>₹21,499</a>
+        </div>
+      </div>
+
+      <!-- 11. Air Fryer -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQvBPjSpQgg4VMeWwEFvnNE2HM7CmajBOSgJ7i6MGp8kKbsyDBn4qvtTeU_6m9cc-spWEKRL6uMFVp9kEMnxIjuRUj2A3d7IS8de3K0BK-JrA9e1HJo0Bsa7sHM0b57H3YgfJqppQ&usqp=CAc">
+        <h4>Philips Air Fryer</h4>
+        <p class="best-price"><span>Best Price:</span> ₹8,299</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="airfryer" data-name="Philips Air Fryer" data-price="8299">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/PHILIPS-NA231-00-Technology-Cooking/dp/B0D1474ZT6/ref=asc_df_B0D1474ZT6?mcid=9fb762fb9a33393aad4c5305d0588461&tag=googleshopdes-21&linkCode=df0&hvadid=710093325488&hvpos=&hvnetw=g&hvrand=10134354638877200962&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9210541&hvtargid=pla-2297667566149&psc=1&gad_source=1" class="shop-btn amazon">Amazon<br>₹9,549</a>
+          <a href="https://www.croma.com/philips-2000-series-4-2l-1500-watt-digital-air-fryer-with-rapid-air-technology-black-/p/306891?srsltid=AfmBOoqq_hK5KQyCyTAYeBpxmSojudFBtQ5m0N9d0UrBc5hbMB0TPweh9Sg" class="shop-btn electronics">Croma<br>₹8,299</a>
+        </div>
+      </div>
+
+      <!-- 12. Vacuum Cleaner -->
+      <div class="shop-card">
+        <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQ0NCGboFuif_Q8UOqRRal85896SmMU9tQBJI8w5v6oXaMUWCO-fcThptW14ito8znpC77AsypgscaAdvST0NTMK8vqa94CrbLqZv_HkzLr-WsVThfJR9omV8a8-h6oaiwfdk0K-_0fHA&usqp=CAc">
+        <h4>Eureka Forbes Vacuum Cleaner</h4>
+        <p class="best-price"><span>Best Price:</span> ₹2,599</p>
+
+        <div class="shop-buttons">
+          <button class="add-cart-btn" data-id="vacuum" data-name="Vacuum Cleaner" data-price="2599">
+            ➕ Add to Cart
+          </button>
+
+          <a href="https://www.amazon.in/Eureka-Forbes-Quick-Clean-DX/dp/B00F3ABSXU/ref=asc_df_B00F3ABSXU?mcid=c85555569c49334898bcca8a698bf523&tag=googleshopdes-21&linkCode=df0&hvadid=709881799876&hvpos=&hvnetw=g&hvrand=2954263919580368966&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9210541&hvtargid=pla-309497964202&gad_source=1&th=1" class="shop-btn amazon">Amazon<br>₹3,499</a>
+          <a href="https://www.flipkart.com/eureka-forbes-quick-clean-dx-dry-vacuum-cleaner-reusable-dust-bag/p/itm8c01cff3347cb?pid=VCLD4NTM3SPYBJSJ&lid=LSTVCLD4NTM3SPYBJSJGZDOBY&marketplace=FLIPKART&cmpid=content_vacuum-cleaner_23080516700_g_8965229628_gmc_pla&tgi=sem,1,G,11214002,g,search,,777111209016,,,,c,,,,,,,&entryMethod=23080516700&cmpid=content_23080516700_gmc_pla&gad_source=1&gad_campaignid=23080516700&gbraid=0AAAAADxRY5-xg0mifCNXVxhR-kb0SlNtI&gclid=CjwKCAiA9aPKBhBhEiwAyz82J7gHpsQwDUfGKurDsKireDWY3AHYZDyK3VeOSrY24JciSSxhoXvrehoCwmkQAvD_BwE" class="shop-btn flipkart">Flipkart<br>₹2,599</a>
+        </div>
+      </div>
+
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
