@@ -1,0 +1,223 @@
+.flight-hero {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(
+    to right,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: #ffffff;
+}
+
+.flight-hero h1 {
+  margin-bottom: 10px;
+}
+
+.flight-hero p {
+  opacity: 0.9;
+}
+
+/* Search Card */
+
+.flight-search-box {
+  max-width: 880px;
+  margin: -60px auto 70px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+/* Rows */
+
+.flight-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+/* Inputs */
+
+.flight-row input,
+.flight-row select {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--input-text);
+  font-size: 15px;
+  outline: none;
+}
+
+.flight-row input::placeholder {
+  color: var(--card-text-color);
+}
+
+/* Button */
+
+.search-flights-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(
+    to right,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: #ffffff;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow);
+}
+
+.search-flights-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .flight-row {
+    flex-direction: column;
+  }
+
+  .flight-search-box {
+    margin: -40px 15px 60px;
+    padding: 25px;
+  }
+}
+
+.trip-type-switch {
+  max-width: 400px;
+  margin: 30px auto 15px;
+  display: flex;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.trip-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.trip-btn.active {
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  color: #fff;
+}
+
+.flight-results {
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+
+.flight-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.flight-card img {
+  height: 35px;
+}
+
+#returnDate {
+  display: none;
+}
+
+.flight-info span {
+  color: var(--card-text-color);
+  font-size: 14px;
+}
+
+.flight-price button {
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  cursor: pointer;
+}
+
+.payment-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(6px);
+  z-index: 100000 !important;
+}
+
+.payment-box {
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 32px;
+  width: 360px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-color);
+  opacity: 0.7;
+  transition: 0.25s;
+}
+
+.close-modal:hover {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+.payment-box select {
+  width: 100%;
+  margin: 15px 0 22px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-color);
+}
+
+.pay-now-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pay-now-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
