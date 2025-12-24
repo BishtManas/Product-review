@@ -13,6 +13,7 @@
   --input-text: #222;
 
   --shadow: 0 2px 10px rgba(0,0,0,0.1);
+  color-scheme: light;
 }
 
 /* DARK MODE */
@@ -28,6 +29,7 @@ html[data-theme="dark"] {
   --input-text: #eaeaea;
 
   --shadow: 0 2px 10px rgba(0,0,0,0.6);
+  color-scheme: dark; 
 }
 
 /* BASE */
