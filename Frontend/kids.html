@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipzon - Electronics</title>
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body class="home-page">
+    <!-- Back Button -->
+    <div class="back-arrow-container">
+        <button class="back-arrow" onclick="history.back()">&#8592;</button>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <!-- Logo -->
+                <div class="nav-brand">
+                    <div class="logo">
+                        <img src="assets/images/logo.png" alt="Flipzon Logo">
+                        <span>Flipzon</span>
+                    </div>
+                </div>
+
+                <div class="nav-search">
+                    <input type="text" placeholder="search bar" class="search-input" id="navSearchInput">
+                </div>
+
+                <!-- Right Side Icons -->
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <button class="icon-btn theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+                        <svg class="theme-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+
+                    <!-- Cart Icon -->
+                    <button class="icon-btn" title="Cart" onclick="openCart()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="badge" id="cart-count">0</span>
+                    </button>
+
+                    <!-- Profile/Login -->
+                    <div class="profile-menu">
+                        <button class="icon-btn profile-btn" id="profileBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="user-label">user</span>
+                        </button>
+
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <!-- Shows when NOT logged in -->
+                            <div id="notLoggedIn">
+                                <a href="index.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <span>Login</span>
+                                </a>
+                                <a href="index.html#register" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="8.5" cy="7" r="4"></circle>
+                                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                                    </svg>
+                                    <span>Sign Up</span>
+                                </a>
+                            </div>
+                            <!-- Shows when logged in -->
+                            <div id="loggedIn" style="display: none;">
+                                <div class="dropdown-user">
+                                    <div class="user-avatar">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="user-name" id="dropdownUserName">User</div>
+                                        <div class="user-email" id="dropdownUserEmail">user@example.com</div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="dashboard.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="3" width="7" height="7"></rect>
+                                        <rect x="14" y="14" width="7" height="7"></rect>
+                                        <rect x="3" y="14" width="7" height="7"></rect>
+                                    </svg>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="profile.html" class="dropdown-item">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                    <span>Profile</span>
+                                </a>
+                                <a href="#" class="dropdown-item" id="logoutDropdown">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                        <polyline points="16 17 21 12 16 7"></polyline>
+                                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                                    </svg>
+                                    <span>Logout</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="main-nav">
+                <div class="nav-links">
+                    <a href="home.html" class="nav-pill active">Home</a>
+                    <a href="shop.html" class="nav-pill">Shop</a>
+                    <a href="home.html#trending" class="nav-pill">Trending</a>
+                    <a href="about.html" class="nav-pill">About us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="shop-grid">
+              
+      <div class="shop-grid">
+
+        <!-- 1 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcS4TnS5S9V5lT16vNIDwS8Bmw9I2IDGmL0lHrnaDtTBZ4BZBAELaCpKQfgkbBwod8le0fn8OUAcaUV7iLXskHW1GA2Zs_TQkTLdaNkfPoNcb3xZNYC8w-aVrg">
+            <h4>Soft Teddy Bear (Medium)</h4>
+            <p class="best-price"><span>Best Price:</span> ₹449</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k1" data-name="Teddy Bear" data-price="449">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B08PZ2LJ9X" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹449
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm2f8d7" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹489
+                </a>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTfoEbYgQUR8K7bXgMmVJHiYVw9hXFRNz6KtEDkmrjJ_O0S5s28ud_WqFUT-NwL17A9EzYpIdzD9e3U40IGnFZcNuFUFnQW2E3D0g_eoF6cyTz067hyW1FMOg">
+            <h4>Remote Control Racing Car</h4>
+            <p class="best-price"><span>Best Price:</span> ₹699</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k2" data-name="Racing Car" data-price="699">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B09C8P7M2Q" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹699
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm5d8c9" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹749
+                </a>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSl05daMh2jDVNnh_3ki657xXhuE4Q1UqG31ICNZqVW8ewLjMGOPKFsh5dGlIiGGuBABV8ZuNY3xB3TQ1vGDB2ivtSFx4APiqhp8KIkyeWcryRdzHJ2D5ri">
+            <h4>Kids School Backpack</h4>
+            <p class="best-price"><span>Best Price:</span> ₹549</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k3" data-name="School Bag" data-price="549">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B08N7C5M2L" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹549
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm7f6d8" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹595
+                </a>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSTQSPNAYTvYkeUQBIHcpArO3R3PIYX0B6PDoCVA1C-1rkB3Qc2AGmaVTRIrrZVtykVsjbloBe7JJy0RFZyQkh4yRIEtp_YY1tXh0QppvgkgRrGoJId69h9i8A">
+            <h4>Cartoon Lunch Box Set</h4>
+            <p class="best-price"><span>Best Price:</span> ₹299</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k4" data-name="Lunch Box" data-price="299">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B07M8QZ7L2" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹299
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm2b6c5" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹329
+                </a>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="shop-card">
+            <img src="https://m.media-amazon.com/images/I/71ulgpvxrgL._SX425_.jpg">
+            <h4>Kids Water Bottle</h4>
+            <p class="best-price"><span>Best Price:</span> ₹249</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k5" data-name="Water Bottle" data-price="249">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B08Y7Q4Z5L" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹249
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm3f2d1" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹275
+                </a>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="shop-card">
+            <img src="https://m.media-amazon.com/images/I/51ooqeyUaeL._SY300_SX300_QL70_FMwebp_.jpg">
+            <h4>Building Blocks Set (100 pcs)</h4>
+            <p class="best-price"><span>Best Price:</span> ₹399</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k6" data-name="Building Blocks" data-price="399">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B07L8Z2Q9C" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹399
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm5g4f3" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹435
+                </a>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="shop-card">
+            <img src="https://m.media-amazon.com/images/I/51CIxpl1ZoL._SX342_SY445_FMwebp_.jpg">
+            <h4>Kids Story Books Set</h4>
+            <p class="best-price"><span>Best Price:</span> ₹499</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k7" data-name="Story Books" data-price="499">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B09F8Z6Q2L" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹499
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm7d9c5" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹529
+                </a>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRTXqD9AtQqsewg54MiwrpSF9FLogJagyGN8KnKO5Pbx-W2Rlbg_5Qgotxpyv5chk5fahL7cqw_2MY779LK9mgi438f5-9JbgTS2W1gDp1_aIpil9xQh4f90y3TrVhyI_v2nkeorg&usqp=CAc">
+            <h4>Kids Drawing & Coloring Kit</h4>
+            <p class="best-price"><span>Best Price:</span> ₹349</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k8" data-name="Color Kit" data-price="349">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B08M9Q7Z6L" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹349
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm4g5f6" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹379
+                </a>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRWAr9g41wOC3rCBx8jKAAL6rI2fKt4cJM3DarIRjQx1RkjHoeoqtAP57epfqjyEtXhnKRaYTQlrUHDnKqvWeO6VFqqH6o22n71J6_dk-CBvojI8r-BlvAhVtR4vlMS_CW2jjgIjYI&usqp=CAc">
+            <h4>Musical Learning Laptop Toy</h4>
+            <p class="best-price"><span>Best Price:</span> ₹599</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k9" data-name="Toy Laptop" data-price="599">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B08Z5Q6F8L" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹599
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm8d7f6" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹645
+                </a>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTHcQca3smh1nst9lwCXtL1SP5r1UVUjE5_sfJJP_DF0dtYiG8oOSOULEzv0XFHXWFajCXsIEm2Do5yutugeTJ6nzrx8Y9EAOtZ4R7QeNjiWF7gt_Ta33b1XFs6lwn5E0Q0i33BIuY&usqp=CAc">
+            <h4>Kids Cricket Bat Set</h4>
+            <p class="best-price"><span>Best Price:</span> ₹835</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k10" data-name="Cricket Set" data-price="499">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B09FQ7M8L2" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹948
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm3g4h5" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹835
+                </a>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="shop-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTdIJ_JozbqI5mIvZApai5GaQ2ewIIVFa9OCAjkiKaPoUkGNr8b3LQpM0uMBbY5sQtpjQ8bIEzCZF3N8vLzpjvPoV1sVUmAln7HScie7G51EtQnkBjydmrIvpRF0_GjbTjqrLOGFA&usqp=CAc">
+            <h4>Kids Bicycle Helmet</h4>
+            <p class="best-price"><span>Best Price:</span> ₹4,349</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k11" data-name="Helmet" data-price="349">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B07Z8FQ4M2" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹7,349
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm9g8f7" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹4,379
+                </a>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="shop-card">
+            <img src="https://m.media-amazon.com/images/I/61oX2RT-8bL._SL1024_.jpg">
+            <h4>Kids LED Study Table Lamp</h4>
+            <p class="best-price"><span>Best Price:</span> ₹599</p>
+
+            <div class="shop-buttons">
+                <button class="add-cart-btn" data-id="k12" data-name="Study Lamp" data-price="599">
+                    ➕ Add to Cart
+                </button>
+                <a href="https://www.amazon.in/dp/B08Z7F6M5L" target="_blank" class="shop-btn amazon">
+                    Amazon<br>₹599
+                </a>
+                <a href="https://www.flipkart.com/item/p/itm8h9g7" target="_blank" class="shop-btn flipkart">
+                    Flipkart<br>₹645
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <script src="js/common.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
