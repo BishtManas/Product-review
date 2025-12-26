@@ -1,5 +1,0 @@
-flask==2.3.2
-numpy==1.26.1
-opencv-python==4.8.1.78
-mediapipe==0.10.0
-Pillow==10.1.0
