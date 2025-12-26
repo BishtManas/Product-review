@@ -261,3 +261,30 @@ function setPriceAlert(productId) {
         // TODO: Send to backend API
     }
 }
+
+window.addEventListener("load", () => {
+    const userData = localStorage.getItem("flipzonUser");
+
+    if (!userData) {
+        window.location.replace("/Frontend/index.html");
+        return;
+    }
+
+    const user = JSON.parse(userData);
+
+    document.getElementById("userNameDisplay").innerText = user.name;
+    document.querySelector(".user-label").innerText = user.name;
+    document.getElementById("dropdownUserName").innerText = user.name;
+    document.getElementById("dropdownUserEmail").innerText = user.email;
+
+    document.getElementById("notLoggedIn").style.display = "none";
+    document.getElementById("loggedIn").style.display = "block";
+});
+
+// Logout
+document.addEventListener("click", e => {
+    if (e.target.closest("#logoutDropdown")) {
+        localStorage.clear();
+        window.location.replace("/Frontend/index.html");
+    }
+});
