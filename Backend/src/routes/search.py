@@ -1,43 +1,40 @@
-from flask import Blueprint, request, jsonify
+from fastapi import APIRouter, Query, HTTPException
+from typing import Optional, List
+
 from models.product import Product, ProductListing
 
-search_bp = Blueprint("search", __name__)
-#for auto search which are availabe on db
-@search_bp.route("/search/suggestions", methods=["GET"])
-def search_suggestions():
-    query = request.args.get("q")
+router = APIRouter()
 
-    if not query or len(query) < 2:
-        return jsonify([])
-
+@router.get("/search/suggestions")
+def search_suggestions(q: str = Query(..., min_length=2)):
     # Get matching product names
-    products = Product.search_by_name(query)
+    products = Product.search_by_name(q)
 
-    suggestions = []
-    for product in products:
-        suggestions.append({
+    suggestions = [
+        {
             "id": product["id"],
             "name": product["product_name"]
-        })
+        }
+        for product in products
+    ]
 
-    return jsonify(suggestions)
+    return suggestions
 
-#this is for whole search 
-@search_bp.route("/search", methods=["GET"])
-def search_product():
-    query = request.args.get("q")
-    category = request.args.get("category")
-
-    if not query:
-        return jsonify({"success": False, "message": "Query missing"}), 400
+@router.get("/search")
+def search_product(
+    q: str = Query(...),
+    category: Optional[str] = None
+):
+    if not q:
+        raise HTTPException(status_code=400, detail="Query missing")
 
     # Search products table
-    products = Product.search_by_name(query)
+    products = Product.search_by_name(q)
 
     response = []
 
     for product in products:
-        # Get lowest price (if listings exist)
+        # Get lowest price listing
         listing = ProductListing.get_lowest_price_listing(product["id"])
 
         response.append({
@@ -51,8 +48,8 @@ def search_product():
             "platform": listing["platform"] if listing else None
         })
 
-    return jsonify({
+    return {
         "success": True,
         "count": len(response),
         "data": response
-    })
+    }

@@ -1,27 +1,32 @@
-from flask import Blueprint, request, jsonify
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from typing import Optional, List
+
 from models.product import Product, ProductListing
 
-products_bp = Blueprint("products", __name__)
+router = APIRouter()
 
-@products_bp.route("/products/search", methods=["POST"])
-def search_products():
-    data = request.get_json()
+class ProductSearchRequest(BaseModel):
+    query: str
+    category: Optional[str] = None
+    limit: int = 20
+    offset: int = 0
 
-    query = data.get("query")
-    category = data.get("category")
-    limit = data.get("limit", 20)
-    offset = data.get("offset", 0)
 
-    if not query:
-        return jsonify({"success": False, "message": "Query required"}), 400
 
-    #Search products table
-    products = Product.search_by_name(query)
+@router.post("/products/search")
+def search_products(data: ProductSearchRequest):
+
+    if not data.query:
+        raise HTTPException(status_code=400, detail="Query required")
+
+    # Search products table
+    products = Product.search_by_name(data.query)
 
     response = []
 
     for product in products:
-        #Get lowest price listing (optional)
+        # Get lowest price listing
         listing = ProductListing.get_lowest_price_listing(product["id"])
 
         response.append({
@@ -35,8 +40,8 @@ def search_products():
             "platform": listing["platform"] if listing else None
         })
 
-    return jsonify({
+    return {
         "success": True,
         "count": len(response),
         "data": response
-    })
+    }

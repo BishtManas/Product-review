@@ -3,7 +3,7 @@
  */
 
 // API Base URL - Change this to your backend URL
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://127.0.0.1:8000';
 
 /**
  * Make API request
@@ -55,7 +55,7 @@ const AuthAPI = {
      * Login user
      */
     login: async (email, password) => {
-        return await apiRequest('/auth/login', {
+        return await apiRequest('/api/auth/login', {
             method: 'POST',
             body: JSON.stringify({ email, password })
         });
@@ -105,7 +105,7 @@ const AuthAPI = {
      */
     deleteAccount: async (password) => {
         return await apiRequest('/auth/delete-account', {
-            method: 'DELETE',
+            method: 'POST',
             body: JSON.stringify({ password })
         });
     }
