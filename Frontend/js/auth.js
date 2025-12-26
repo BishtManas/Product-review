@@ -1,6 +1,25 @@
 /**
- * Authentication UI Logic
+ * Authentication Login Logic
  */
+
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value.trim();
+
+    if (email === "" || password === "") return;
+
+    const user = {
+        name: email.split("@")[0],
+        email: email
+    };
+
+    localStorage.setItem("flipzonUser", JSON.stringify(user));
+
+    // hard redirect (important)
+    window.location.replace("/Frontend/pages_future/dashboard.html");
+});
 
 // DOM Elements
 const loginContainer = document.getElementById('loginContainer');
