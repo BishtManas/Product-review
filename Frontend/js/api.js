@@ -65,7 +65,7 @@ const AuthAPI = {
      * Register user
      */
     register: async (email, password, full_name) => {
-        return await apiRequest('/auth/register', {
+        return await apiRequest('/api/auth/register', {
             method: 'POST',
             body: JSON.stringify({ email, password, full_name })
         });
@@ -75,7 +75,7 @@ const AuthAPI = {
      * Get user profile
      */
     getProfile: async () => {
-        return await apiRequest('/auth/profile', {
+        return await apiRequest('/api/auth/profile', {
             method: 'GET'
         });
     },
@@ -84,7 +84,7 @@ const AuthAPI = {
      * Update user profile
      */
     updateProfile: async (full_name) => {
-        return await apiRequest('/auth/profile', {
+        return await apiRequest('/api/auth/profile', {
             method: 'PUT',
             body: JSON.stringify({ full_name })
         });
@@ -94,7 +94,7 @@ const AuthAPI = {
      * Change password
      */
     changePassword: async (old_password, new_password) => {
-        return await apiRequest('/auth/change-password', {
+        return await apiRequest('/api/auth/change-password', {
             method: 'POST',
             body: JSON.stringify({ old_password, new_password })
         });
@@ -104,7 +104,7 @@ const AuthAPI = {
      * Delete account
      */
     deleteAccount: async (password) => {
-        return await apiRequest('/auth/delete-account', {
+        return await apiRequest('/api/auth/delete-account', {
             method: 'POST',
             body: JSON.stringify({ password })
         });
