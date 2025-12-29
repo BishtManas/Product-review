@@ -1,9 +1,11 @@
 from fastapi import FastAPI
+from fastapi_jwt_auth import AuthJWT  
 from fastapi.middleware.cors import CORSMiddleware
-from config import Config
+# from config import Config
+from config import Settings
 from database import Database
 from routes.auth import router as auth_router
-from routes.products import router as products_router
+# from routes.products import router as products_router
 from routes.search import router as search_router
 
 app = FastAPI(
@@ -26,8 +28,14 @@ app.add_middleware(
 # Register Routers
 # =====================
 app.include_router(auth_router, prefix="/api/auth", tags=["Auth"])
-app.include_router(products_router, prefix="/api/products", tags=["Products"])
+# app.include_router(products_router, prefix="/api/products", tags=["Products"])
 app.include_router(search_router, prefix="/api/search", tags=["Search"])
+
+#this is for jwt key 
+@AuthJWT.load_config
+def get_config():
+    return Settings()
+
 
 # =====================
 # Health & Root Routes

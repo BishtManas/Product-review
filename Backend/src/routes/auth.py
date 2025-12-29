@@ -60,7 +60,8 @@ def register(data: RegisterSchema, Authorize: AuthJWT = Depends()):
         return error_response("Failed to create user", 500)
     user = User.find_by_id(user_id)
 
-    access_token = ""#Authorize.create_access_token(subject=user_id)
+    access_token = access_token = Authorize.create_access_token(subject=str(user_id))
+
     
     return success_response({
         "user": {
@@ -86,10 +87,12 @@ def login(data: LoginSchema, Authorize: AuthJWT = Depends()):
     if not password:
         return error_response("Password is required", 400)
     user = User.verify_password(email, password)
-
+    print(user)
+    print(user['id'])
     if not user:
         return error_response("Invalid email or password", 401)
-    access_token = ""#Authorize.create_access_token(subject=user["id"])
+    access_token = Authorize.create_access_token(subject=str(user['id']))
+
 
     return success_response({
         "user": {
@@ -106,7 +109,7 @@ def get_profile(Authorize: AuthJWT = Depends()):
     
     Authorize.jwt_required()
     user_id = Authorize.get_jwt_subject()
-
+    print("===========", user_id)
     user = User.find_by_id(user_id)
 
     if not user:

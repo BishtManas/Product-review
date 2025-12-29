@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from pydantic import BaseModel
 
 load_dotenv()
 
@@ -11,8 +12,8 @@ class Config:
     DB_NAME = os.getenv('DB_NAME', 'ecommerce_tracker')
     
     # JWT
-    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'dev-secret-key')
-    JWT_ACCESS_TOKEN_EXPIRES = 3600  # 1 hour
+    # authjwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "dev-secret-key")
+    # authjwt_access_token_expires: int = 3600  # 1 hour
     
     # Upload
     UPLOAD_FOLDER = 'uploads'
@@ -25,3 +26,7 @@ class Config:
     
     # Supported Platforms
     PLATFORMS = ['amazon', 'flipkart', 'myntra', 'official']
+    
+class Settings(BaseModel):
+    authjwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "dev-secret-key")
+    authjwt_access_token_expires: int = 3600  # 1 hour
