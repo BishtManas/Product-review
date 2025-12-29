@@ -1,13 +1,19 @@
 from fastapi import APIRouter, Query, HTTPException
 from typing import Optional, List
 
-from models.product import Product, ProductListing
-
+from models.product import Product
+from models.product_listing import ProductListing
 router = APIRouter()
 
 @router.get("/search/suggestions")
 def search_suggestions(q: str = Query(..., min_length=2)):
     # Get matching product names
+    rows = ProductListing.search_with_all_platforms(q)
+
+    if not rows:
+        return {"success": True, "count": 0, "data": []}
+
+    products = {}
     products = Product.search_by_name(q)
 
     suggestions = [
@@ -21,35 +27,45 @@ def search_suggestions(q: str = Query(..., min_length=2)):
     return suggestions
 
 @router.get("/search")
-def search_product(
-    q: str = Query(...),
-    category: Optional[str] = None
-):
-    if not q:
-        raise HTTPException(status_code=400, detail="Query missing")
+def search_product(q: str = Query(..., min_length=2)):
+    rows = ProductListing.search_with_all_platforms(q)
 
-    # Search products table
-    products = Product.search_by_name(q)
+    if not rows:
+        return {"success": True, "count": 0, "data": []}
 
-    response = []
+    products = {}
 
-    for product in products:
-        # Get lowest price listing
-        listing = ProductListing.get_lowest_price_listing(product["id"])
+    for row in rows:
+        pid = row["product_id"]
 
-        response.append({
-            "id": product["id"],
-            "product_name": product["product_name"],
-            "category": product["category"],
-            "brand": product["brand"],
-            "image_url": product["image_url"],
-            "product_link": product.get("product_link"),
-            "price": listing["current_price"] if listing else None,
-            "platform": listing["platform"] if listing else None
-        })
+        if pid not in products:
+            products[pid] = {
+                "id": pid,
+                "product_name": row["product_name"],
+                "category": row["category"],
+                "brand": row["brand"],
+                "image_url": row["image_url"],
+                "platforms": [],
+                "cheapest_platform": None
+            }
+
+        platform_data = {
+            "platform": row["website"],
+            "price": row["price"],
+            "buy_link": row["product_link"],
+            "is_cheapest": bool(row["is_cheapest"])
+        }
+
+        products[pid]["platforms"].append(platform_data)
+
+        if row["is_cheapest"]:
+            products[pid]["cheapest_platform"] = {
+                "platform": row["website"],
+                "price": row["price"]
+            }
 
     return {
         "success": True,
-        "count": len(response),
-        "data": response
+        "count": len(products),
+        "data": list(products.values())
     }

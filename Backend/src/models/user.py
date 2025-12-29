@@ -71,12 +71,14 @@ class User:
     @staticmethod
     def change_password(user_id, old_password, new_password):
         """Change user password"""
+        db = Database()     # object banaya
+        db.connect()
         user = User.find_by_id(user_id)
         if not user:
             return False
         
         # Get full user data with password
-        full_user = Database.fetch_one("SELECT * FROM users WHERE id = %s", (user_id,))
+        full_user = db.fetch_one("SELECT * FROM users WHERE id = %s", (user_id,))
         
         # Verify old password
         if not bcrypt.checkpw(old_password.encode('utf-8'), full_user['password_hash'].encode('utf-8')):
@@ -90,12 +92,14 @@ class User:
             SET password_hash = %s
             WHERE id = %s
         """
-        Database.execute_query(query, (new_password_hash, user_id))
+        db.execute_query(query, (new_password_hash, user_id))
         return True
     
     @staticmethod
     def delete_user(user_id):
         """Delete user account"""
+        db = Database()     # object banaya
+        db.connect()
         query = "DELETE FROM users WHERE id = %s"
-        Database.execute_query(query, (user_id,))
+        db.execute_query(query, (user_id,))
         return True
