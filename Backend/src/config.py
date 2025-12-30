@@ -15,17 +15,17 @@ class Config:
     # authjwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "dev-secret-key")
     # authjwt_access_token_expires: int = 3600  # 1 hour
     
-    # Upload
-    UPLOAD_FOLDER = 'uploads'
-    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max file size
-    ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
+    # # Upload
+    # UPLOAD_FOLDER = 'uploads'
+    # MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB max file size
+    # ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif'}
     
-    # Scraping
-    REQUEST_TIMEOUT = 10
-    MAX_RETRIES = 3
+    # # Scraping
+    # REQUEST_TIMEOUT = 10
+    # MAX_RETRIES = 3
     
-    # Supported Platforms
-    PLATFORMS = ['amazon', 'flipkart', 'myntra', 'official']
+    # # Supported Platforms
+    # PLATFORMS = ['amazon', 'flipkart', 'myntra', 'official']
     
 class Settings(BaseModel):
     authjwt_secret_key: str = os.getenv("JWT_SECRET_KEY", "dev-secret-key")

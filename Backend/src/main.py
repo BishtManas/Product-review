@@ -9,7 +9,7 @@ from routes.auth import router as auth_router
 from routes.search import router as search_router
 
 app = FastAPI(
-    title="E-Commerce Price Tracker API",
+    title="Flipzon",
     version="1.0.0"
 )
 
@@ -43,7 +43,7 @@ def get_config():
 @app.get("/")
 def index():
     return {
-        "message": "E-Commerce Price Tracker API",
+        "message": "Flipzon",
         "version": "1.0.0",
         "status": "running"
     }

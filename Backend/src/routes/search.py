@@ -5,26 +5,26 @@ from models.product import Product
 from models.product_listing import ProductListing
 router = APIRouter()
 
-@router.get("/search/suggestions")
-def search_suggestions(q: str = Query(..., min_length=2)):
-    # Get matching product names
-    rows = ProductListing.search_with_all_platforms(q)
+# @router.get("/search/suggestions")
+# def search_suggestions(q: str = Query(..., min_length=2)):
+#     # Get matching product names
+#     rows = ProductListing.search_with_all_platforms(q)
 
-    if not rows:
-        return {"success": True, "count": 0, "data": []}
+#     if not rows:
+#         return {"success": True, "count": 0, "data": []}
 
-    products = {}
-    products = Product.search_by_name(q)
+#     products = {}
+#     products = Product.search_by_name(q)
 
-    suggestions = [
-        {
-            "id": product["id"],
-            "name": product["product_name"]
-        }
-        for product in products
-    ]
+#     suggestions = [
+#         {
+#             "id": product["id"],
+#             "name": product["product_name"]
+#         }
+#         for product in products
+#     ]
 
-    return suggestions
+#     return suggestions
 
 @router.get("/search")
 def search_product(q: str = Query(..., min_length=2)):

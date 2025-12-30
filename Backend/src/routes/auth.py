@@ -87,8 +87,8 @@ def login(data: LoginSchema, Authorize: AuthJWT = Depends()):
     if not password:
         return error_response("Password is required", 400)
     user = User.verify_password(email, password)
-    print(user)
-    print(user['id'])
+    # print(user)
+    # print(user['id'])
     if not user:
         return error_response("Invalid email or password", 401)
     access_token = Authorize.create_access_token(subject=str(user['id']))
@@ -109,7 +109,7 @@ def get_profile(Authorize: AuthJWT = Depends()):
     
     Authorize.jwt_required()
     user_id = Authorize.get_jwt_subject()
-    print("===========", user_id)
+    # print("===========", user_id)
     user = User.find_by_id(user_id)
 
     if not user:
