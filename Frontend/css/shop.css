@@ -65,7 +65,7 @@
 
 .shop-section {
   padding: 80px 40px;
-  background: var(--bg-color);
+  background: var(--card-bg);
 }
 
 .shop-section .container {

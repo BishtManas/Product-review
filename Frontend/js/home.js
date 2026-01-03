@@ -220,20 +220,56 @@ function checkLoginStatus() {
 }
 
 // Search Functionality
-function initSearch() {
-  const searchInput = document.getElementById("navSearchInput")
 
-  if (searchInput) {
-    searchInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") {
-        const query = searchInput.value.trim()
-        if (query) {
-          window.location.href = `shop.html?search=${encodeURIComponent(query)}`
+function initSearch() {
+  const searchInput = document.getElementById("navSearchInput");
+  if (!searchInput) return;
+
+  searchInput.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter") {
+      const query = searchInput.value.trim();
+      if (!query) return;
+
+      console.log("Searching:", query);
+
+      try {
+        const res = await ProductsAPI.searchProduct(query);
+
+        if (res.success && res.data.count > 0) {
+          // save backend data
+          localStorage.setItem(
+            "searchResults",
+            JSON.stringify(res.data.data)
+          );
+          localStorage.setItem("searchQuery", query);
+
+          // redirect
+          window.location.href = "search.html";
+        } else {
+          alert("No products found");
         }
+      } catch (err) {
+        console.error(err);
+        alert("Search failed");
       }
-    })
-  }
+    }
+  });
 }
+
+// function initSearch() {
+//   const searchInput = document.getElementById("navSearchInput")
+
+//   if (searchInput) {
+//     searchInput.addEventListener("keypress", (e) => {
+//       if (e.key === "Enter") {
+//         const query = searchInput.value.trim()
+//         if (query) {
+//           window.location.href = `shop.html?search=${encodeURIComponent(query)}`
+//         }
+//       }
+//     })
+//   }
+// }
 
 // Cart functionality placeholder
 function openCart() {

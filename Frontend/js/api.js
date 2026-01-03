@@ -144,36 +144,45 @@ const Storage = {
         localStorage.clear();
     }
 };
+
+
 /**
  * Products API Functions
  */
+
 const ProductsAPI = {
     /**
      * Search products across platforms
      */
-    search: async (query, platforms = ['amazon', 'flipkart', 'myntra']) => {
-        return await apiRequest('/products/search', {
-            method: 'POST',
-            body: JSON.stringify({ query, platforms })
-        });
-    },
+    // search: async (query, platforms = ['amazon', 'flipkart', 'myntra']) => {
+    //     return await apiRequest('/products/search', {
+    //         method: 'POST',
+    //         body: JSON.stringify({ query, platforms })
+    //     });
+    // },
     
-    /**
-     * Compare products
-     */
-    compare: async (product_ids) => {
-        return await apiRequest('/products/compare', {
-            method: 'POST',
-            body: JSON.stringify({ product_ids })
-        });
-    },
+    // /**
+    //  * Compare products
+    //  */
+    // compare: async (product_ids) => {
+    //     return await apiRequest('/products/compare', {
+    //         method: 'POST',
+    //         body: JSON.stringify({ product_ids })
+    //     });
+    // },
     
-    /**
-     * Get product details
-     */
-    getDetails: async (product_id) => {
-        return await apiRequest(`/products/details/${product_id}`, {
-            method: 'GET'
-        });
-    }
+    // /**
+    //  * Get product details
+    //  */
+    // getDetails: async (product_id) => {
+    //     return await apiRequest(`/products/details/${product_id}`, {
+    //         method: 'GET'
+    //     });
+    // }
+    searchProduct: async (query) => {
+    return await apiRequest(`/api/search/search?q=${query}`, {
+        method: 'GET'
+    });
+}
+
 };
