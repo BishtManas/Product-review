@@ -59,13 +59,15 @@ class User:
     
     @staticmethod
     def update_profile(user_id, full_name):
+        db = Database()     # object banaya
+        db.connect()
         """Update user profile"""
         query = """
             UPDATE users 
             SET full_name = %s
             WHERE id = %s
         """
-        Database.execute_query(query, (full_name, user_id))
+        db.execute_query(query, (full_name, user_id))
         return User.find_by_id(user_id)
     
     @staticmethod
