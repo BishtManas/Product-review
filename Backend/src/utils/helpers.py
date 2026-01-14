@@ -12,7 +12,7 @@ def success_response(data=None, message="Success", status_code=200):
         "data": data,
         "timestamp": datetime.now().isoformat()
     }
-    return response, status_code
+    return response
 
 def error_response(message="Error occurred", status_code=400, errors=None):
     """Create an error response"""
