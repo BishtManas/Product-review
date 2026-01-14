@@ -13,7 +13,7 @@
 <body>
     <!-- Back Button -->
     <div class="back-arrow-container">
-        <button class="back-arrow" onclick="history.back()">&#8592;</button>
+        <button class="back-arrow" onclick="window.location.href='index.html'">←</button>
     </div>
     <!-- Navigation -->
     <nav class="navbar">
@@ -330,5 +330,13 @@
             });
         });
     </script>
+    <script>
+  const user = localStorage.getItem("user");
+  const token = localStorage.getItem("access_token");
+
+  if (user && token) {
+    window.location.href = "/Frontend/pages_future/dashboard.html";
+  }
+</script>
 </body>
 </html>

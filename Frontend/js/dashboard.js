@@ -5,6 +5,7 @@
 // Check if user is logged in
 window.addEventListener('DOMContentLoaded', () => {
     checkAuth();
+    updateHeaderUI();
     loadUserData();
     loadStats();
     setupEventListeners();
@@ -45,6 +46,34 @@ const isLoggedIn = true; // later from backend or localStorage
 if (!isLoggedIn) {
   document.querySelector(".profile-menu").style.display = "none";
 }
+
+function updateHeaderUI() {
+    const user = Storage.getUser();
+
+    const notLoggedIn = document.getElementById("notLoggedIn");
+    const loggedIn = document.getElementById("loggedIn");
+
+    const nameEl = document.getElementById("dropdownUserName");
+    const emailEl = document.getElementById("dropdownUserEmail");
+
+    const profileName = document.getElementById("profileUserName");
+    if (profileName) profileName.textContent = user.full_name;
+
+    if (!user) {
+        if (notLoggedIn) notLoggedIn.style.display = "block";
+        if (loggedIn) loggedIn.style.display = "none";
+        return;
+    }
+
+    // User exists → show profile
+    if (notLoggedIn) notLoggedIn.style.display = "none";
+    if (loggedIn) loggedIn.style.display = "block";
+
+    if (nameEl) nameEl.textContent = user.full_name;
+    if (emailEl) emailEl.textContent = user.email;
+}
+
+
 
 /**
  * Load user data and display
@@ -106,7 +135,7 @@ function setupEventListeners() {
 function handleLogout() {
     if (confirm('Are you sure you want to logout?')) {
         Storage.clear();
-        window.location.href = 'index.html';
+        window.location.href = 'home.html';
     }
 }
 
@@ -262,29 +291,29 @@ function setPriceAlert(productId) {
     }
 }
 
-window.addEventListener("load", () => {
-    const userData = localStorage.getItem("flipzonUser");
+// window.addEventListener("load", () => {
+//     const userData = localStorage.getItem("flipzonUser");
 
-    if (!userData) {
-        window.location.replace("/Frontend/index.html");
-        return;
-    }
+//     if (!userData) {
+//         window.location.replace("/Frontend/index.html");
+//         return;
+//     }
 
-    const user = JSON.parse(userData);
+//     const user = JSON.parse(userData);
 
-    document.getElementById("userNameDisplay").innerText = user.name;
-    document.querySelector(".user-label").innerText = user.name;
-    document.getElementById("dropdownUserName").innerText = user.name;
-    document.getElementById("dropdownUserEmail").innerText = user.email;
+//     document.getElementById("userNameDisplay").innerText = user.name;
+//     document.querySelector(".user-label").innerText = user.name;
+//     document.getElementById("dropdownUserName").innerText = user.name;
+//     document.getElementById("dropdownUserEmail").innerText = user.email;
 
-    document.getElementById("notLoggedIn").style.display = "none";
-    document.getElementById("loggedIn").style.display = "block";
-});
+//     document.getElementById("notLoggedIn").style.display = "none";
+//     document.getElementById("loggedIn").style.display = "block";
+// });
 
 // Logout
-document.addEventListener("click", e => {
-    if (e.target.closest("#logoutDropdown")) {
-        localStorage.clear();
-        window.location.replace("/Frontend/index.html");
-    }
-});
+// document.addEventListener("click", e => {
+//     if (e.target.closest("#logoutDropdown")) {
+//         localStorage.clear();
+//         window.location.replace("/Frontend/index.html");
+//     }
+// });

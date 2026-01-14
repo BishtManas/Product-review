@@ -1,3 +1,16 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const token = localStorage.getItem("access_token");
+
+  // if (!token) {
+  //   window.location.replace("index.html");
+  //   return;
+  // }
+
+  if (typeof checkLoginStatus === "function") {
+    checkLoginStatus();
+  }
+});
+
 // Home Page JavaScript
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -186,38 +199,36 @@ function initHeroCarousel() {
 
 // Check Login Status
 function checkLoginStatus() {
-  console.log("[v0] checkLoginStatus called")
+  const user = JSON.parse(localStorage.getItem("user"));
+  const token = localStorage.getItem("access_token");
 
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true"
-  console.log("[v0] isLoggedIn:", isLoggedIn)
-  console.log("[v0] localStorage isLoggedIn value:", localStorage.getItem("isLoggedIn"))
+  const notLoggedInDiv = document.getElementById("notLoggedIn");
+  const loggedInDiv = document.getElementById("loggedIn");
+  const userNameEl = document.getElementById("dropdownUserName");
+  const userEmailEl = document.getElementById("dropdownUserEmail");
 
-  const notLoggedInDiv = document.getElementById("notLoggedIn")
-  const loggedInDiv = document.getElementById("loggedIn")
-  const userNameEl = document.getElementById("dropdownUserName")
-  const userEmailEl = document.getElementById("dropdownUserEmail")
+  const userLabelEl = document.querySelector(".user-label");
 
-  console.log("[v0] notLoggedInDiv found:", !!notLoggedInDiv)
-  console.log("[v0] loggedInDiv found:", !!loggedInDiv)
+  if (user && token) {
+    if (notLoggedInDiv) notLoggedInDiv.style.display = "none";
+    if (loggedInDiv) loggedInDiv.style.display = "block";
 
-  if (isLoggedIn) {
-    console.log("[v0] User IS logged in, showing logged in UI")
-    if (notLoggedInDiv) notLoggedInDiv.style.display = "none"
-    if (loggedInDiv) loggedInDiv.style.display = "block"
+    if (userNameEl) userNameEl.textContent = user.full_name;
+    if (userEmailEl) userEmailEl.textContent = user.email;
 
-    const userName = localStorage.getItem("userName") || "User"
-    const userEmail = localStorage.getItem("userEmail") || "user@example.com"
+    if (userLabelEl) userLabelEl.textContent = user.full_name;
 
-    console.log("[v0] userName:", userName, "userEmail:", userEmail)
-
-    if (userNameEl) userNameEl.textContent = userName
-    if (userEmailEl) userEmailEl.textContent = userEmail
   } else {
-    console.log("[v0] User is NOT logged in, showing login/signup UI")
-    if (notLoggedInDiv) notLoggedInDiv.style.display = "block"
-    if (loggedInDiv) loggedInDiv.style.display = "none"
+    // clean broken state
+    localStorage.removeItem("user");
+    localStorage.removeItem("access_token");
+
+    if (notLoggedInDiv) notLoggedInDiv.style.display = "block";
+    if (loggedInDiv) loggedInDiv.style.display = "none";
   }
 }
+
+
 
 // Search Functionality
 
@@ -270,8 +281,21 @@ function initSearch() {
 //     })
 //   }
 // }
+const logoutBtn = document.getElementById("logoutDropdown");
 
-// Cart functionality placeholder
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
+
+    window.location.href = "/Frontend/pages_future/login.html";
+  });
+}
+
+
+// Cart functionality placeholder         
 function openCart() {
   alert("Cart feature coming soon!")
 }

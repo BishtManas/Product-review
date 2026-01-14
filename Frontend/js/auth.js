@@ -32,71 +32,93 @@ showLoginLink.addEventListener('click', e=>{
 });
 
 // ----- REGISTER -----
-registerForm.addEventListener('submit', e=>{
-    e.preventDefault();
-    const name = document.getElementById('registerName').value.trim();
-    const email = document.getElementById('registerEmail').value.trim();
-    const password = document.getElementById('registerPassword').value;
-    const confirm = document.getElementById('registerConfirmPassword').value;
+registerForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    if(!name||!email||!password||!confirm) return showAlert(registerAlert,'Fill all fields!');
-    if(password!==confirm) return showAlert(registerAlert,'Passwords do not match!');
-    if(password.length<6) return showAlert(registerAlert,'Password must be 6+ chars');
+  const full_name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirm = document.getElementById("registerConfirmPassword").value;
 
-    // Get stored users
-    let users = JSON.parse(localStorage.getItem('flipzonUsers') || '[]');
+  if (!full_name || !email || !password || !confirm) {
+    return showAlert(registerAlert, "Fill all fields!");
+  }
 
-    // Check if email exists
-    if(users.find(u=>u.email===email)) return showAlert(registerAlert,'Email already registered!');
+  if (password !== confirm) {
+    return showAlert(registerAlert, "Passwords do not match!");
+  }
 
-    // Save user
-    users.push({name,email,password});
-    localStorage.setItem('flipzonUsers', JSON.stringify(users));
-    showAlert(registerAlert,'Registration successful! Logging in...', 'success');
+  if (password.length < 6) {
+    return showAlert(registerAlert, "Password must be at least 6 characters");
+  }
 
-    setTimeout(()=>{
-        registerContainer.style.display='none';
-        loginContainer.style.display='block';
-        registerForm.reset();
-    },1500);
+  try {
+    const res = await AuthAPI.register(email, password, full_name);
+
+    if (!res.success || !res.data.success) {
+      return showAlert(registerAlert, res.data.message || "Registration failed");
+    }
+
+    // for auto log in 
+
+    const { user, access_token } = res.data.data;
+
+    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("access_token", access_token);
+
+    showAlert(registerAlert, "Account created! Logging you in...", "success");
+
+    // Redirect
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1000);
+
+  } catch (err) {
+    console.error(err);
+    showAlert(registerAlert, "Server error. Try again.");
+  }
 });
 
 // ----- LOGIN -----
-loginForm.addEventListener('submit', e=>{
-    e.preventDefault();
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value;
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    if(!email||!password) return showAlert(loginAlert,'Fill all fields!');
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-    let users = JSON.parse(localStorage.getItem('flipzonUsers') || '[]');
-    const user = users.find(u=>u.email===email);
+  if (!email || !password) {
+    return showAlert(loginAlert, "Fill all fields!");
+  }
 
-    if(!user) {
-        showAlert(loginAlert,'You don’t have an account! Please sign up.');
-        setTimeout(()=>{
-            loginContainer.style.display='none';
-            registerContainer.style.display='block';
-        },2000);
-        return;
+  try {
+    const res = await AuthAPI.login(email, password);
+
+    if (!res.success || !res.data.success) {
+      return showAlert(loginAlert, res.data.message || "Login failed");
     }
 
-    if(user.password !== password){
-        return showAlert(loginAlert,'Incorrect password!');
-    }
+    const { user, access_token } = res.data.data;
 
-    // Successful login
-    localStorage.setItem('flipzonUser', JSON.stringify(user));
-    showAlert(loginAlert,'Login successful! Redirecting...', 'success');
+    // SAVE REAL AUTH DATA
+    localStorage.setItem("access_token", access_token);
+    localStorage.setItem("user", JSON.stringify(user));
 
-    setTimeout(()=>{
-        window.location.href='/Frontend/pages_future/dashboard.html'; // replace with your dashboard
-    },1500);
+    showAlert(loginAlert, "Login successful! Redirecting...", "success");
+
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1000);
+
+  } catch (err) {
+    console.error(err);
+    showAlert(loginAlert, "Server error. Try again.");
+  }
 });
 
-// Auto redirect if already logged in
-window.addEventListener('DOMContentLoaded', ()=>{
-    if(localStorage.getItem('flipzonUser')){
-        window.location.href='/Frontend/pages_future/dashboard.html';
-    }
-});
+
+// window.addEventListener("DOMContentLoaded", () => {
+//   const user = localStorage.getItem("user");
+//   if (user) {
+//     window.location.href = "/Frontend/pages_future/dashboard.html";
+//   }
+// });
