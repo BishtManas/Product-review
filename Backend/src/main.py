@@ -7,6 +7,8 @@ from database import Database
 from routes.auth import router as auth_router
 # from routes.products import router as products_router
 from routes.search import router as search_router
+from fastapi_jwt_auth.exceptions import AuthJWTException
+from fastapi.responses import JSONResponse
 
 app = FastAPI(
     title="Flipzon",
@@ -35,6 +37,21 @@ app.include_router(search_router, prefix="/api/search", tags=["Search"])
 @AuthJWT.load_config
 def get_config():
     return Settings()
+
+
+
+##for expiring tokens
+
+
+@app.exception_handler(AuthJWTException)
+def authjwt_exception_handler(request, exc):
+    return JSONResponse(
+        status_code=401,
+        content={
+            "success": False,
+            "message": "Token expired or invalid. Please login again."
+        },
+    )
 
 
 # =====================
