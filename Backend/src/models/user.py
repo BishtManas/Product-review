@@ -6,7 +6,7 @@ class User:
     
     @staticmethod
     def create(email, password, full_name):
-        print("manas")
+        # print("manas")
         db = Database()     # object banaya
         db.connect()
         """Create a new user"""
@@ -17,9 +17,9 @@ class User:
             INSERT INTO users (email, password_hash, full_name)
             VALUES (%s, %s, %s)
         """
-        print("this is ok")
+        # print("this is ok")
         user_id = db.execute_query(query, (email, password_hash, full_name))
-        print("goobfgb")
+        # print("goobfgb")
         return user_id
     
     @staticmethod
