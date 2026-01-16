@@ -238,7 +238,7 @@ function initSearch() {
       console.log("Searching:", query)
 
       try {
-        const res = await window.ProductsAPI.searchProduct(query)
+        const res = await ProductsAPI.searchProduct(query)
 
         if (res.success && res.data.count > 0) {
           // save backend data
