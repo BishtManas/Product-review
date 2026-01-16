@@ -1,102 +1,204 @@
-/**
- * Profile Page functionality
- */
+window.addEventListener("DOMContentLoaded", () => {
+  checkAuth()
+  loadUserProfile()
+  setupEventListeners()
+})
 
-// Check authentication
-window.addEventListener('DOMContentLoaded', () => {
-    checkAuth();
-    loadUserProfile();
-    setupEventListeners();
-});
-
-/**
- * Check if user is authenticated
- */
 function checkAuth() {
     const token = Storage.getToken();
     const user = Storage.getUser();
     
     if (!token || !user) {
+        // User not logged in, redirect to login page
         window.location.href = 'index.html';
         return;
     }
 }
 
-/**
- * Load user profile data
- */
 function loadUserProfile() {
-    const user = Storage.getUser();
-    
-    if (user) {
-        // Display in navbar
-        document.getElementById('userName').textContent = user.full_name || user.email;
-        
-        // Fill profile form
-        document.getElementById('profileEmail').value = user.email;
-        document.getElementById('profileName').value = user.full_name || '';
-        
-        // Set member since date
-        if (user.created_at) {
-            const date = new Date(user.created_at);
-            document.getElementById('memberSince').textContent = date.toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            });
-        }
+  const userStr = localStorage.getItem("user")
+
+  if (!userStr) {
+    console.error("No user data found in localStorage")
+    return
+  }
+
+  let user
+  try {
+    user = JSON.parse(userStr)
+  } catch (e) {
+    console.error("Failed to parse user data:", e)
+    return
+  }
+
+  if (user) {
+    console.log("Loading user data:", user)
+
+    const profileUserNameBtn = document.getElementById("profileUserName")
+    const dropdownUserName = document.getElementById("dropdownUserName")
+    const dropdownUserEmail = document.getElementById("dropdownUserEmail")
+
+    if (profileUserNameBtn) {
+      profileUserNameBtn.textContent = user.full_name || user.email || "user"
     }
+    if (dropdownUserName) {
+      dropdownUserName.textContent = user.full_name || user.email || "User"
+    }
+    if (dropdownUserEmail) {
+      dropdownUserEmail.textContent = user.email || "user@example.com"
+    }
+
+    const displayEmail = document.getElementById("displayEmail")
+    const displayName = document.getElementById("displayName")
+    const displayMemberSince = document.getElementById("displayMemberSince")
+
+    if (displayEmail) {
+      displayEmail.textContent = user.email || "user@example.com"
+    }
+    if (displayName) {
+      displayName.textContent = user.full_name || "User Name"
+    }
+
+    if (displayMemberSince && user.created_at) {
+      try {
+        const date = new Date(user.created_at)
+        const formatted = date.toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        })
+        displayMemberSince.textContent = formatted
+      } catch (e) {
+        console.error("Failed to parse date:", e)
+        displayMemberSince.textContent = "N/A"
+      }
+    }
+
+    const profileEmail = document.getElementById("profileEmail")
+    const profileName = document.getElementById("profileName")
+
+    if (profileEmail) {
+      profileEmail.value = user.email || ""
+    }
+    if (profileName) {
+      profileName.value = user.full_name || ""
+    }
+  }
 }
 
-/**
- * Setup event listeners
- */
 function setupEventListeners() {
-    // Logout
-    document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-    
-    // Profile form
-    document.getElementById('profileForm').addEventListener('submit', handleProfileUpdate);
-    
-    // Password form
-    document.getElementById('passwordForm').addEventListener('submit', handlePasswordChange);
-    
-    // Delete account
-    document.getElementById('deleteAccountBtn').addEventListener('click', showDeleteModal);
-    document.getElementById('closeModal').addEventListener('click', hideDeleteModal);
-    document.getElementById('cancelDelete').addEventListener('click', hideDeleteModal);
-    document.getElementById('confirmDelete').addEventListener('click', handleDeleteAccount);
-    
-    // Close modal on outside click
-    document.getElementById('deleteModal').addEventListener('click', (e) => {
-        if (e.target.id === 'deleteModal') {
-            hideDeleteModal();
-        }
-    });
+  // Profile dropdown toggle
+  const profileBtn = document.getElementById("profileBtn")
+  const profileDropdown = document.getElementById("profileDropdown")
+
+  if (profileBtn && profileDropdown) {
+    profileBtn.addEventListener("click", () => {
+      profileDropdown.classList.toggle("show")
+    })
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+        profileDropdown.classList.remove("show")
+      }
+    })
+  }
+
+  // Logout
+  const logoutDropdown = document.getElementById("logoutDropdown")
+  if (logoutDropdown) {
+    logoutDropdown.addEventListener("click", (e) => {
+      e.preventDefault()
+      handleLogout()
+    })
+  }
+
+  // Profile form
+  const profileForm = document.getElementById("profileForm")
+  if (profileForm) {
+    profileForm.addEventListener("submit", handleProfileUpdate)
+  }
+
+  // Password form
+  const passwordForm = document.getElementById("passwordForm")
+  if (passwordForm) {
+    passwordForm.addEventListener("submit", handlePasswordChange)
+  }
+
+  // Delete account
+  const deleteAccountBtn = document.getElementById("deleteAccountBtn")
+  if (deleteAccountBtn) {
+    deleteAccountBtn.addEventListener("click", showDeleteModal)
+  }
+
+  const closeModal = document.getElementById("closeModal")
+  if (closeModal) {
+    closeModal.addEventListener("click", hideDeleteModal)
+  }
+
+  const cancelDelete = document.getElementById("cancelDelete")
+  if (cancelDelete) {
+    cancelDelete.addEventListener("click", hideDeleteModal)
+  }
+
+  const confirmDelete = document.getElementById("confirmDelete")
+  if (confirmDelete) {
+    confirmDelete.addEventListener("click", handleDeleteAccount)
+  }
+
+  const deleteModal = document.getElementById("deleteModal")
+  if (deleteModal) {
+    deleteModal.addEventListener("click", (e) => {
+      if (e.target.id === "deleteModal") {
+        hideDeleteModal()
+      }
+    })
+  }
+
+  // Edit/Close buttons for profile view toggle
+  const editBtn = document.getElementById("editBtn")
+  const closeEditBtn = document.getElementById("closeEditBtn")
+  const profileView = document.getElementById("profileView")
+  const editView = document.getElementById("editView")
+
+  if (editBtn && profileView && editView) {
+    editBtn.addEventListener("click", () => {
+      profileView.classList.remove("profile-view-active")
+      profileView.classList.add("profile-view-hidden")
+      editView.classList.remove("profile-view-hidden")
+      editView.classList.add("profile-view-active")
+    })
+  }
+
+  if (closeEditBtn && profileView && editView) {
+    closeEditBtn.addEventListener("click", () => {
+      editView.classList.remove("profile-view-active")
+      editView.classList.add("profile-view-hidden")
+      profileView.classList.remove("profile-view-hidden")
+      profileView.classList.add("profile-view-active")
+    })
+  }
 }
 
-/**
- * Show alert message
- */
-function showAlert(elementId, message, type = 'error') {
-    const alert = document.getElementById(elementId);
-    alert.textContent = message;
-    alert.className = `alert ${type}`;
-    alert.style.display = 'block';
-    
+function showAlert(elementId, message, type = "error") {
+  const alert = document.getElementById(elementId)
+  if (alert) {
+    alert.textContent = message
+    alert.className = `alert ${type}`
+    alert.style.display = "block"
+
     setTimeout(() => {
-        alert.style.display = 'none';
-    }, 5000);
+      alert.style.display = "none"
+    }, 5000)
+  }
 }
 
-/**
- * Handle logout
- */
 function handleLogout() {
-    if (confirm('Are you sure you want to logout?')) {
-        Storage.clear();
-        window.location.href = 'index.html';
-    }
+  if (confirm("Are you sure you want to logout?")) {
+    localStorage.removeItem("token")
+    localStorage.removeItem("user")
+    window.location.href = "home.html"
+  }
 }
 
 /**
@@ -126,8 +228,9 @@ async function handleProfileUpdate(e) {
             // Update stored user
             Storage.setUser(updatedUser);
             
+            
             // Update display
-            document.getElementById('userName').textContent = updatedUser.full_name;
+            document.getElementById('profileUserName').textContent = updatedUser.full_name;
             
             showAlert('profileAlert', 'Profile updated successfully!', 'success');
         } else {
@@ -214,7 +317,6 @@ function showDeleteModal() {
 function hideDeleteModal() {
     document.getElementById('deleteModal').classList.remove('active');
 }
-
 /**
  * Handle account deletion
  */
@@ -242,7 +344,7 @@ async function handleDeleteAccount() {
         if (response.success && response.data && response.data.success) {
             alert('Your account has been deleted successfully. You will now be logged out.');
             Storage.clear();
-            window.location.href = 'index.html';
+            window.location.href = 'home.html';
         } else {
             alert(response.data?.message || 'Failed to delete account. Please check your password.');
             btn.disabled = false;

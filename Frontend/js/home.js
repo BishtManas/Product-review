@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const token = localStorage.getItem("access_token");
+  const token = localStorage.getItem("access_token")
 
   // if (!token) {
   //   window.location.replace("index.html");
@@ -7,14 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // }
 
   if (typeof checkLoginStatus === "function") {
-    checkLoginStatus();
+    checkLoginStatus()
   }
-});
-
-// Home Page JavaScript
-
-document.addEventListener("DOMContentLoaded", () => {
-  console.log("[v0] DOMContentLoaded fired")
 
   // Theme Toggle
   initThemeToggle()
@@ -30,6 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Search Functionality
   initSearch()
+
+  // Nav Pill logic
+  initNavPills()
 })
 
 // Theme Toggle
@@ -102,27 +99,28 @@ function initProfileDropdown() {
   if (logoutBtn) {
     logoutBtn.addEventListener("click", (e) => {
       e.preventDefault()
-      localStorage.removeItem("isLoggedIn")
-      localStorage.removeItem("userName")
-      localStorage.removeItem("userEmail")
-      window.location.reload()
+      localStorage.removeItem("access_token")
+      localStorage.removeItem("user")
+      window.location.href = "home.html"
     })
   }
 }
 
-//nav pill 
-  const navPills = document.querySelectorAll(".nav-pill");
-  const path = window.location.pathname;
-  const currentPage = path.substring(path.lastIndexOf("/") + 1);
+// Nav Pill logic
+function initNavPills() {
+  const navPills = document.querySelectorAll(".nav-pill")
+  const path = window.location.pathname
+  const currentPage = path.substring(path.lastIndexOf("/") + 1)
 
   // remove active from all first (important!)
-  navPills.forEach(pill => pill.classList.remove("active"));
+  navPills.forEach((pill) => pill.classList.remove("active"))
 
-  navPills.forEach(pill => {
+  navPills.forEach((pill) => {
     if (pill.getAttribute("href") === currentPage) {
-      pill.classList.add("active");
+      pill.classList.add("active")
     }
-  });
+  })
+}
 
 // Hero Carousel with Auto-swipe
 function initHeroCarousel() {
@@ -199,103 +197,68 @@ function initHeroCarousel() {
 
 // Check Login Status
 function checkLoginStatus() {
-  const user = JSON.parse(localStorage.getItem("user"));
-  const token = localStorage.getItem("access_token");
+  const user = JSON.parse(localStorage.getItem("user"))
+  const token = localStorage.getItem("access_token")
 
-  const notLoggedInDiv = document.getElementById("notLoggedIn");
-  const loggedInDiv = document.getElementById("loggedIn");
-  const userNameEl = document.getElementById("dropdownUserName");
-  const userEmailEl = document.getElementById("dropdownUserEmail");
+  const notLoggedInDiv = document.getElementById("notLoggedIn")
+  const loggedInDiv = document.getElementById("loggedIn")
+  const userNameEl = document.getElementById("dropdownUserName")
+  const userEmailEl = document.getElementById("dropdownUserEmail")
 
-  const userLabelEl = document.querySelector(".user-label");
+  const userLabelEl = document.querySelector(".user-label")
 
   if (user && token) {
-    if (notLoggedInDiv) notLoggedInDiv.style.display = "none";
-    if (loggedInDiv) loggedInDiv.style.display = "block";
+    if (notLoggedInDiv) notLoggedInDiv.style.display = "none"
+    if (loggedInDiv) loggedInDiv.style.display = "block"
 
-    if (userNameEl) userNameEl.textContent = user.full_name;
-    if (userEmailEl) userEmailEl.textContent = user.email;
+    if (userNameEl) userNameEl.textContent = user.full_name
+    if (userEmailEl) userEmailEl.textContent = user.email
 
-    if (userLabelEl) userLabelEl.textContent = user.full_name;
-
+    if (userLabelEl) userLabelEl.textContent = user.full_name
   } else {
     // clean broken state
-    localStorage.removeItem("user");
-    localStorage.removeItem("access_token");
+    localStorage.removeItem("user")
+    localStorage.removeItem("access_token")
 
-    if (notLoggedInDiv) notLoggedInDiv.style.display = "block";
-    if (loggedInDiv) loggedInDiv.style.display = "none";
+    if (notLoggedInDiv) notLoggedInDiv.style.display = "block"
+    if (loggedInDiv) loggedInDiv.style.display = "none"
   }
 }
 
-
-
 // Search Functionality
-
 function initSearch() {
-  const searchInput = document.getElementById("navSearchInput");
-  if (!searchInput) return;
+  const searchInput = document.getElementById("navSearchInput")
+  if (!searchInput) return
 
   searchInput.addEventListener("keydown", async (e) => {
     if (e.key === "Enter") {
-      const query = searchInput.value.trim();
-      if (!query) return;
+      const query = searchInput.value.trim()
+      if (!query) return
 
-      console.log("Searching:", query);
+      console.log("Searching:", query)
 
       try {
-        const res = await ProductsAPI.searchProduct(query);
+        const res = await window.ProductsAPI.searchProduct(query)
 
         if (res.success && res.data.count > 0) {
           // save backend data
-          localStorage.setItem(
-            "searchResults",
-            JSON.stringify(res.data.data)
-          );
-          localStorage.setItem("searchQuery", query);
+          localStorage.setItem("searchResults", JSON.stringify(res.data.data))
+          localStorage.setItem("searchQuery", query)
 
           // redirect
-          window.location.href = "search.html";
+          window.location.href = "search.html"
         } else {
-          alert("No products found");
+          alert("No products found")
         }
       } catch (err) {
-        console.error(err);
-        alert("Search failed");
+        console.error(err)
+        alert("Search failed")
       }
     }
-  });
+  })
 }
 
-// function initSearch() {
-//   const searchInput = document.getElementById("navSearchInput")
-
-//   if (searchInput) {
-//     searchInput.addEventListener("keypress", (e) => {
-//       if (e.key === "Enter") {
-//         const query = searchInput.value.trim()
-//         if (query) {
-//           window.location.href = `shop.html?search=${encodeURIComponent(query)}`
-//         }
-//       }
-//     })
-//   }
-// }
-const logoutBtn = document.getElementById("logoutDropdown");
-
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("user");
-
-    window.location.href = "/Frontend/pages_future/login.html";
-  });
-}
-
-
-// Cart functionality placeholder         
+// Cart functionality placeholder
 function openCart() {
   alert("Cart feature coming soon!")
 }
