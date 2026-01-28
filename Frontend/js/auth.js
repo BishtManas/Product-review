@@ -94,7 +94,7 @@ loginForm.addEventListener("submit", async (e) => {
     const res = await AuthAPI.login(email, password);
 
     if (!res.success || !res.data.success) {
-      return showAlert(loginAlert, res.data.message || "Login failed");
+      return showAlert(loginAlert, res.data.message || "Check Email OR Password");
     }
 
     const { user, access_token } = res.data.data;
