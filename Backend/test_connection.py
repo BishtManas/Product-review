@@ -44,7 +44,7 @@ def test_connection():
         db.disconnect()
         return True
     else:
-        print("FAILED! Could not connect to database!")
+        print("FAILED! Could not connect to database!") 
         print("\nTroubleshooting:")
         print("   1. Check if MySQL is running")
         print("   2. Verify credentials in .env file")
